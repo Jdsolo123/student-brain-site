@@ -77,7 +77,6 @@
     <section class="slide slide-split" id="slide-02" data-slide="02">
       <div class="chapter"><span class="chapter-num">02</span><span class="chapter-line"></span><span class="chapter-name">CANVAS &amp; CLASSES</span></div>
       <div class="split-copy">
-        <div class="eyebrow">CANVAS &amp; CLASSES</div>
         <h2 class="h-display"><span class="outline">EVERY SYLLABUS.</span><span class="gold">EVERY DUE DATE.</span></h2>
         <p class="sub-line">It opens your Canvas courses, reads the slides and PDFs, and turns them into tasks — automatically.</p>
         <ul class="tick-list">
@@ -90,9 +89,9 @@
         <div class="canvas-window">
           <div class="cw-bar"><span class="cw-dots"><i></i><i></i><i></i></span><span class="cw-url"><svg viewBox="0 0 32 32"><g fill="#E13F2B"><circle cx="16" cy="5.5" r="2.6"/><circle cx="23.4" cy="8.6" r="2.6"/><circle cx="26.5" cy="16" r="2.6"/><circle cx="23.4" cy="23.4" r="2.6"/><circle cx="16" cy="26.5" r="2.6"/><circle cx="8.6" cy="23.4" r="2.6"/><circle cx="5.5" cy="16" r="2.6"/><circle cx="8.6" cy="8.6" r="2.6"/><circle cx="16" cy="11.2" r="1.4"/><circle cx="19.4" cy="12.6" r="1.4"/><circle cx="20.8" cy="16" r="1.4"/><circle cx="19.4" cy="19.4" r="1.4"/><circle cx="16" cy="20.8" r="1.4"/><circle cx="12.6" cy="19.4" r="1.4"/><circle cx="11.2" cy="16" r="1.4"/><circle cx="12.6" cy="12.6" r="1.4"/></g></svg><b>Canvas</b> · Dashboard</span></div>
           <div class="cw-body">
-            <div class="course-card cc-1" style="--c:#E13F2B"><div class="cc-thumb"></div><b>ECON 101</b><span>Microeconomics</span></div>
-            <div class="course-card cc-2" style="--c:#2D6CDF"><div class="cc-thumb"></div><b>CHEM 210</b><span>Organic Chemistry</span></div>
-            <div class="course-card cc-3" style="--c:#2E8B57"><div class="cc-thumb"></div><b>EECS 281</b><span>Data Structures</span></div>
+            <div class="course-card cc-1" style="--c:#E13F2B"><div class="cc-thumb"><span class="cc-term">FA26</span><span class="cc-menu" aria-hidden="true">⋮</span></div><b>ECON 101</b><span>Microeconomics</span><span class="cc-meta"><i></i>12 modules</span></div>
+            <div class="course-card cc-2" style="--c:#2D6CDF"><div class="cc-thumb"><span class="cc-term">FA26</span><span class="cc-menu" aria-hidden="true">⋮</span></div><b>CHEM 210</b><span>Organic Chemistry</span><span class="cc-meta"><i></i>9 modules</span></div>
+            <div class="course-card cc-3" style="--c:#2E8B57"><div class="cc-thumb"><span class="cc-term">FA26</span><span class="cc-menu" aria-hidden="true">⋮</span></div><b>EECS 281</b><span>Data Structures</span><span class="cc-meta"><i></i>14 modules</span></div>
             <div class="file-pop fp-1"><span class="file-ico pdf">PDF</span><span>Syllabus_Fall.pdf</span></div>
             <div class="file-pop fp-2"><span class="file-ico ppt">PPT</span><span>Lecture 07 — Slides</span></div>
             <div class="file-pop fp-3"><span class="file-ico doc">DOC</span><span>Problem Set 4.docx</span></div>
@@ -102,7 +101,8 @@
               <div class="ex-row er-2"><i></i><span>CHEM lab report</span><b>Mon 5 PM</b></div>
               <div class="ex-row er-3"><i></i><span>EECS project 2</span><b>Wed 11:59 PM</b></div>
             </div>
-            <div class="demo-cursor" id="canvas-cursor" aria-hidden="true">
+            <!-- v6: fake cursor removed; active-card highlight + click pulse in CSS -->
+            <div class="demo-cursor" id="canvas-cursor" hidden aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l16 9.5-7 1.6L9.6 20z" fill="#fff" stroke="#14120b" stroke-width="1.6" stroke-linejoin="round"/></svg>
               <span class="cursor-ring"></span>
             </div>
@@ -116,7 +116,6 @@
     <section class="slide slide-split reverse slide-exam" id="slide-03" data-slide="03">
       <div class="chapter"><span class="chapter-num">03</span><span class="chapter-line"></span><span class="chapter-name">EXAM PREP · AI TUTOR</span></div>
       <div class="split-copy">
-        <div class="eyebrow">EXAM PREP · AI TUTOR</div>
         <h2 class="h-display"><span class="outline">QUIZ YOURSELF</span><span class="gold">BEFORE THE EXAM.</span></h2>
         <p class="sub-line">It turns your lecture notes into active-recall questions and quizzes you before test day.</p>
       </div>
@@ -173,7 +172,6 @@
     <section class="slide slide-split reverse" id="slide-05" data-slide="05">
       <div class="chapter"><span class="chapter-num">05</span><span class="chapter-line"></span><span class="chapter-name">LINKEDIN AUTOPILOT</span></div>
       <div class="split-copy">
-        <div class="eyebrow">LINKEDIN AUTOPILOT</div>
         <h2 class="h-display"><span class="outline">STAY ACTIVE</span><span class="gold">IN YOUR VOICE.</span></h2>
         <p class="sub-line">It drafts posts from what you actually did this week. You review, edit, and hit post.</p>
       </div>
@@ -184,11 +182,11 @@
             <div class="li-top"><span class="li-me"></span><span class="li-search">Search</span><svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="6" fill="#0A66C2"/><circle cx="10.2" cy="10.4" r="2.1" fill="#fff"/><rect x="8.4" y="14" width="3.6" height="10.2" rx="0.6" fill="#fff"/><path fill="#fff" d="M14.4 14h3.4v1.5h.1c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.3 4.3 5.4v5.1h-3.6v-4.5c0-1.1 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.4v4.6h-3.6V14z"/></svg></div>
             <div class="li-feed">
               <div class="li-feed-inner">
-                <div class="li-post"><div class="li-ph"><span class="av av1"></span><div><b>Maya R.</b><small>Product Intern · 2h</small></div></div><p>Wrapped up my first week on the growth team. Three lessons I’d tell my past self…</p><div class="li-img li-img-a"></div><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
+                <div class="li-post"><div class="li-ph"><span class="av av1"></span><div><b>Maya R.</b><small>Product Intern · 2h</small></div></div><p>Wrapped up my first week on the growth team. Three lessons I’d tell my past self…</p><div class="li-img li-img-a"><span class="li-quote-k">WEEK ONE · GROWTH</span><b>“Ship small, learn fast, ask early.”</b><small>3 lessons from my first week</small></div><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
                 <div class="li-post"><div class="li-ph"><span class="av av2"></span><div><b>Jordan K.</b><small>Engineering Student · 5h</small></div></div><p>Built a weekend project that turns lecture recordings into flashcards. Code on GitHub.</p><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
-                <div class="li-post"><div class="li-ph"><span class="av av3"></span><div><b>Campus Careers</b><small>Sponsored</small></div></div><p>Spring internship applications are open. Info session Thursday.</p><div class="li-img li-img-b"></div><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
+                <div class="li-post"><div class="li-ph"><span class="av av3"></span><div><b>Campus Careers</b><small>Sponsored</small></div></div><p>Spring internship applications are open. Info session Thursday.</p><div class="li-img li-img-b"><span class="li-quote-k">SPRING INTERNSHIPS</span><b>Info session · Thursday 6 PM</b><small>Open to all majors · RSVP link below</small></div><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
                 <div class="li-post"><div class="li-ph"><span class="av av4"></span><div><b>Sam T.</b><small>Analyst · 1d</small></div></div><p>Recruiting season tip: follow up within 48 hours. It works more often than you think.</p><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
-                <div class="li-post"><div class="li-ph"><span class="av av1"></span><div><b>Maya R.</b><small>Product Intern · 2h</small></div></div><p>Wrapped up my first week on the growth team. Three lessons I’d tell my past self…</p><div class="li-img li-img-a"></div><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
+                <div class="li-post"><div class="li-ph"><span class="av av1"></span><div><b>Maya R.</b><small>Product Intern · 2h</small></div></div><p>Wrapped up my first week on the growth team. Three lessons I’d tell my past self…</p><div class="li-img li-img-a"><span class="li-quote-k">WEEK ONE · GROWTH</span><b>“Ship small, learn fast, ask early.”</b><small>3 lessons from my first week</small></div><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
                 <div class="li-post"><div class="li-ph"><span class="av av2"></span><div><b>Jordan K.</b><small>Engineering Student · 5h</small></div></div><p>Built a weekend project that turns lecture recordings into flashcards. Code on GitHub.</p><div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span></div></div>
               </div>
             </div>
@@ -238,27 +236,26 @@
     <section class="slide slide-split" id="slide-07" data-slide="07">
       <div class="chapter"><span class="chapter-num">07</span><span class="chapter-line"></span><span class="chapter-name">SCOUT · AI CONTENT RADAR</span></div>
       <div class="split-copy">
-        <div class="eyebrow">SCOUT · AI CONTENT RADAR</div>
         <h2 class="h-display"><span class="outline">ONLY THE AI CONTENT</span><span class="gold">WORTH YOUR TIME.</span></h2>
-        <p class="sub-line">It scans X and YouTube for you and boils it down to a short daily brief.</p>
+        <p class="sub-line">It scans X and YouTube and boils it down to a daily brief.</p>
       </div>
       <div class="split-visual scout-visual">
         <div class="scout-feed">
           <div class="scout-col col-up">
-            <div class="yt-thumb th-a"><span class="yt-play">▶</span><b>5 AI workflows every student needs</b><small>YouTube · 212K views</small></div>
+            <div class="yt-thumb th-a"><div class="yt-top"><span class="yt-tag">WORKFLOWS</span><span class="yt-dur">11:42</span></div><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="#14120b"/></svg></span><b>5 AI workflows every student needs</b><small><span class="yt-handle">@studyflows</span> · 212K views</small></div>
             <div class="x-post"><span class="x-logo">𝕏</span><p>New agent feature just dropped. Here’s how I’d use it for class notes 🧵</p><small>12K likes</small></div>
-            <div class="yt-thumb th-b"><span class="yt-play">▶</span><b>I automated my internship search</b><small>YouTube · 88K views</small></div>
+            <div class="yt-thumb th-b"><div class="yt-top"><span class="yt-tag">CAREERS</span><span class="yt-dur">18:05</span></div><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="#14120b"/></svg></span><b>I automated my internship search</b><small><span class="yt-handle">@internlab</span> · 88K views</small></div>
             <div class="x-post"><span class="x-logo">𝕏</span><p>Stop writing prompts from scratch. Build a style log instead.</p><small>4.1K likes</small></div>
-            <div class="yt-thumb th-a"><span class="yt-play">▶</span><b>5 AI workflows every student needs</b><small>YouTube · 212K views</small></div>
+            <div class="yt-thumb th-a"><div class="yt-top"><span class="yt-tag">WORKFLOWS</span><span class="yt-dur">11:42</span></div><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="#14120b"/></svg></span><b>5 AI workflows every student needs</b><small><span class="yt-handle">@studyflows</span> · 212K views</small></div>
             <div class="x-post"><span class="x-logo">𝕏</span><p>New agent feature just dropped. Here’s how I’d use it for class notes 🧵</p><small>12K likes</small></div>
           </div>
           <div class="scout-col col-down">
             <div class="x-post"><span class="x-logo">𝕏</span><p>The best AI note setup I’ve seen this year.</p><small>7.8K likes</small></div>
-            <div class="yt-thumb th-c"><span class="yt-play">▶</span><b>Notion + AI agents, full setup</b><small>YouTube · 140K views</small></div>
+            <div class="yt-thumb th-c"><div class="yt-top"><span class="yt-tag">NOTION</span><span class="yt-dur">14:27</span></div><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="#14120b"/></svg></span><b>Notion + AI agents, full setup</b><small><span class="yt-handle">@secondbrainnotes</span> · 140K views</small></div>
             <div class="x-post"><span class="x-logo">𝕏</span><p>Hot take: most “AI news” is noise. Filter hard.</p><small>2.3K likes</small></div>
-            <div class="yt-thumb th-d"><span class="yt-play">▶</span><b>Claude for students in 10 minutes</b><small>YouTube · 61K views</small></div>
+            <div class="yt-thumb th-d"><div class="yt-top"><span class="yt-tag">AI BASICS</span><span class="yt-dur">9:58</span></div><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="#14120b"/></svg></span><b>Claude for students in 10 minutes</b><small><span class="yt-handle">@campusai</span> · 61K views</small></div>
             <div class="x-post"><span class="x-logo">𝕏</span><p>The best AI note setup I’ve seen this year.</p><small>7.8K likes</small></div>
-            <div class="yt-thumb th-c"><span class="yt-play">▶</span><b>Notion + AI agents, full setup</b><small>YouTube · 140K views</small></div>
+            <div class="yt-thumb th-c"><div class="yt-top"><span class="yt-tag">NOTION</span><span class="yt-dur">14:27</span></div><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="#14120b"/></svg></span><b>Notion + AI agents, full setup</b><small><span class="yt-handle">@secondbrainnotes</span> · 140K views</small></div>
           </div>
         </div>
         <div class="scout-brief">
@@ -277,9 +274,8 @@
     <section class="slide slide-split reverse" id="slide-08" data-slide="08">
       <div class="chapter"><span class="chapter-num">08</span><span class="chapter-line"></span><span class="chapter-name">MORNING BRIEF</span></div>
       <div class="split-copy">
-        <div class="eyebrow">MORNING BRIEF</div>
         <h2 class="h-display"><span class="outline">YOUR WHOLE DAY,</span><span class="gold">BEFORE BREAKFAST.</span></h2>
-        <p class="sub-line">Classes, deadlines, practice, and your top 3 — one card, one 3-second read.</p>
+        <p class="sub-line">Classes, deadlines, practice, and your top 3 on one card.</p>
       </div>
       <div class="split-visual">
         <div class="brief-card">
@@ -299,7 +295,6 @@
     <section class="slide slide-split" id="slide-09" data-slide="09">
       <div class="chapter"><span class="chapter-num">09</span><span class="chapter-line"></span><span class="chapter-name">GYM &amp; FITNESS</span></div>
       <div class="split-copy">
-        <div class="eyebrow">GYM &amp; FITNESS TRACKER</div>
         <h2 class="h-display"><span class="outline">TRAIN HARD.</span><span class="gold">RECOVER SMART.</span></h2>
         <p class="sub-line">Logs your lifts and rows, tracks PRs, and fits training around classes.</p>
       </div>
@@ -341,8 +336,7 @@
       <div class="notion-layout">
         <div class="notion-side">
           <div class="slide-head">
-            <div class="eyebrow">NOTION SECOND BRAIN OS</div>
-            <h2 class="h-display"><span class="outline">SEE THE</span><span class="outline">DIFFERENCE</span><span class="gold">ON DAY ONE.</span></h2>
+                <h2 class="h-display"><span class="outline">SEE THE</span><span class="outline">DIFFERENCE</span><span class="gold">ON DAY ONE.</span></h2>
           </div>
         <div class="clawd-slot clawd-notion" data-clawd="telescope" data-mode="loop" aria-hidden="true"></div>
         </div>
@@ -354,10 +348,14 @@
             </div>
           </div>
           <div class="nc-body nc-with" data-panel="with">
-            <div class="nc-tile"><div class="nc-k">☀️ DAILY BRIEF</div><p>3 classes · Crew 6 PM · Poster due 9 PM</p></div>
-            <div class="nc-tile"><div class="nc-k">✅ TASKS</div><p>ECON problem set · Fri</p><p>CHEM lab report · Mon</p><p>SpaceX application · Draft ready</p></div>
-            <div class="nc-tile"><div class="nc-k">🧠 FINALS BATTLE PLAN</div><p>CHEM review · Sat 10 AM</p><p>EECS practice exam · Sun</p></div>
-            <div class="nc-tile"><div class="nc-k">💼 INTERNSHIP / NETWORKING CRM</div><p>SpaceX · Resume tailored</p><p>Goldman Sachs · Coffee chat drafted</p><p>Google · Applied</p></div>
+            <div class="nc-tile"><div class="nc-k"><svg class="nc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>DAILY BRIEF<span class="nc-time">7:30 AM</span></div>
+              <div class="nc-line"><span>3 classes today</span></div><div class="nc-line"><span>Crew practice</span><em class="nc-meta">6 PM</em></div><div class="nc-line"><span>Design Club poster</span><em class="nc-pill warn">Due 9 PM</em></div></div>
+            <div class="nc-tile"><div class="nc-k"><svg class="nc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M5 8.2l2 2 4-4.2"/></svg>TASKS<span class="nc-time">3 open</span></div>
+              <div class="nc-line"><span>ECON problem set</span><em class="nc-pill">Due Fri</em></div><div class="nc-line"><span>CHEM lab report</span><em class="nc-pill">Due Mon</em></div><div class="nc-line"><span>SpaceX application</span><em class="nc-pill gold">Drafted</em></div></div>
+            <div class="nc-tile"><div class="nc-k"><svg class="nc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5a2.6 2.6 0 0 0-2.6 2.6A2.4 2.4 0 0 0 3.5 9a2.5 2.5 0 0 0 2.5 2.5H8m0-9a2.6 2.6 0 0 1 2.6 2.6A2.4 2.4 0 0 1 12.5 9a2.5 2.5 0 0 1-2.5 2.5H8m0-9v11"/></svg>FINALS BATTLE PLAN<span class="nc-time">2 exams</span></div>
+              <div class="nc-line"><span>CHEM review</span><em class="nc-meta">Sat 10 AM</em></div><div class="nc-line"><span>EECS practice exam</span><em class="nc-meta">Sun</em></div></div>
+            <div class="nc-tile"><div class="nc-k"><svg class="nc-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="12" height="8.5" rx="2"/><path d="M6 5V3.8A1.3 1.3 0 0 1 7.3 2.5h1.4A1.3 1.3 0 0 1 10 3.8V5M2 8.5h12"/></svg>INTERNSHIP / NETWORKING CRM<span class="nc-time">3 tracked</span></div>
+              <div class="nc-line"><span>SpaceX</span><em class="nc-pill gold">Resume tailored</em></div><div class="nc-line"><span>Goldman Sachs</span><em class="nc-pill">Drafted</em></div><div class="nc-line"><span>Google</span><em class="nc-pill">Applied</em></div></div>
           </div>
           <div class="nc-body nc-vanilla" data-panel="vanilla" hidden>
             <div class="chat-bubble me">You: Here’s my syllabus PDF, 14 emails, and calendar screenshot again… please help</div>
@@ -404,7 +402,7 @@
       <div class="offer-grid">
         <div class="offer-left">
           <div class="eyebrow">WHAT’S INSIDE THE KIT</div>
-          <h2 class="h-display price-head"><span class="gold">$29</span> <span class="outline">ONE-TIME.</span></h2>
+          <h2 class="h-display price-head"><span class="gold">$29</span> <span class="outline price-once">ONE-TIME.</span></h2>
           <p class="price-terms">No subscription. Requires a paid AI plan.</p>
           <ul class="kit-list">
             <li><b>Notion Second Brain OS template</b><span>Daily Brief, Tasks, Finals Battle Plan, Internship CRM</span></li>
@@ -413,7 +411,7 @@
             <li><b>Lifetime updates</b><span>Stays current as AI changes</span></li>
           </ul>
           <a href="#checkout" id="checkout" class="cta-pill solid-cta kit-cta" data-open-checkout>GET IT — $29</a>
-          <p class="founder">— Jeffrey Solomon, UMich Sophomore</p>
+          <div class="founder"><p class="founder-quote">“Built to run my classes, rowing, and recruiting out of one system.”</p><p class="founder-name">— Jeffrey Solomon, UMich Sophomore</p></div>
         </div>
         <div class="offer-right">
         <div class="clawd-slot clawd-offer" data-clawd="turn-sit" data-mode="clip" data-seg-from="13504" data-seg-to="13838" data-pingpong="1" aria-hidden="true"></div>

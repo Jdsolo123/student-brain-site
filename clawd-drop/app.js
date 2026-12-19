@@ -21,6 +21,14 @@
     });
   });
 
+  // ==================== Nav: transparent on hero, frosted after ====================
+  function syncNav() {
+    document.body.classList.toggle('nav-scrolled', window.scrollY > window.innerHeight * 0.55);
+  }
+  window.addEventListener('scroll', syncNav, { passive: true });
+  window.addEventListener('resize', syncNav);
+  syncNav();
+
   // ==================== Checkout modal ====================
   const modal = document.getElementById('checkout-modal');
   const modalClose = document.getElementById('checkout-close');

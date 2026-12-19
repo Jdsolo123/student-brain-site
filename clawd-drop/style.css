@@ -797,3 +797,204 @@ body.hero-gold .slide-hero .chapter-line { background: rgba(20,18,11,0.45); }
   .clawd-multi-item .clawd-svg { width: 250%; height: 250%; }
   .clawd-notion { margin: 40px auto 0; }
 }
+
+/* ================= v6: Critiquito polish + widget deslop ================= */
+:root { --muted: #B5AEA0; --slate: #8F887A; --meta: #8F887A; }
+
+/* 9: warm stone metadata */
+.ib-addr, .bc-date, .gc-head span, .gc-h, .gc-h span:nth-child(2), .gc-label,
+.ex-row b, .bc-row b, .gc-row span:nth-child(2), .qz-count, .site-footer, .modal-note, .modal-foot { color: var(--meta); }
+
+/* 4: hero nav — transparent over gold on slide 00, dark frosted once scrolled past */
+.top-nav { background: transparent; transition: background .35s ease, backdrop-filter .35s ease, border-color .35s ease; border-bottom: 1px solid transparent; }
+body.nav-scrolled .top-nav {
+  background: rgba(20,18,11,0.78); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom-color: rgba(238,237,232,0.06);
+}
+body.hero-gold:not(.nav-scrolled) .wipe-item[data-wipe="logo"] { color: #14120b; }
+body.hero-gold:not(.nav-scrolled) .wipe-item[data-wipe="nav"] { color: rgba(20,18,11,0.78); }
+body.hero-gold:not(.nav-scrolled) .wipe-item[data-wipe="pill"] { background: #14120b; color: var(--gold); border-color: #14120b; }
+body.nav-scrolled .nav-logo { color: var(--gold); }
+body.nav-scrolled .nav-link { color: var(--muted); }
+body.nav-scrolled .nav-cta { background: var(--gold); color: #14120b; border-color: var(--gold); }
+.clawd-hero { margin-top: 78px; }
+
+/* 1: internships — spotlight above conductor notes */
+.clawd-intern { z-index: 1; }
+.spotlight-card { position: relative; z-index: 3; background: #1b1911; }
+
+/* 2: notion — keep telescope sparkles off DIFFERENCE */
+.notion-side .slide-head { position: relative; z-index: 6; }
+
+/* 3: email scanline -> clean left gold highlight on the flagged rows */
+.scan-line { display: none; }
+.ib-row.s2, .ib-row.p1 { box-shadow: inset 3px 0 0 var(--gold); }
+
+/* 5: Canvas course cards */
+.course-card { height: 128px; padding: 0 14px 10px; transition: border-color .3s, box-shadow .3s, transform .3s; }
+.cc-thumb {
+  position: relative; height: 52px; margin: 0 -14px 10px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 78%, #14120b), color-mix(in srgb, var(--c) 40%, #14120b));
+  border-bottom: 1px solid rgba(0,0,0,.25);
+}
+.cc-term {
+  position: absolute; left: 10px; bottom: 8px; font-family: var(--narrow); font-weight: 700; font-size: 10.5px; letter-spacing: .14em;
+  color: #fff; background: rgba(20,18,11,.45); border: 1px solid rgba(255,255,255,.28); padding: 2px 7px; border-radius: 999px;
+}
+.cc-menu { position: absolute; right: 10px; top: 6px; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1; color: rgba(255,255,255,.85); }
+.course-card b { line-height: 1.15; }
+.course-card .cc-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-family: var(--narrow); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
+.cc-meta i { width: 6px; height: 6px; border-radius: 2px; background: var(--c); }
+.file-pop { animation: popIn 9s ease-in-out infinite; }
+@keyframes popIn { 0%, 4% { opacity: .7; transform: translateY(8px) scale(.97); } 10%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: .7; transform: translateY(-4px); } }
+.fp-2 { color: var(--ink); }
+.demo-cursor { display: none !important; }
+.cc-1 { animation: cardActive 9s ease-in-out infinite; }
+.cc-2 { animation: cardActive 9s ease-in-out infinite; animation-delay: 3s; }
+.cc-3 { animation: cardActive 9s ease-in-out infinite; animation-delay: 6s; }
+@keyframes cardActive {
+  0%, 30% { border-color: rgba(230,194,84,.9); box-shadow: 0 0 0 2px rgba(230,194,84,.35), 0 14px 34px rgba(230,194,84,.14); transform: translateY(-3px); }
+  34%, 100% { border-color: var(--line); box-shadow: none; transform: none; }
+}
+.course-card::after {
+  content: ""; position: absolute; left: 50%; top: 26px; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  border: 2px solid var(--gold); opacity: 0; pointer-events: none;
+}
+.cc-1::after { animation: cardPulse 9s ease-out infinite; }
+.cc-2::after { animation: cardPulse 9s ease-out infinite; animation-delay: 3s; }
+.cc-3::after { animation: cardPulse 9s ease-out infinite; animation-delay: 6s; }
+@keyframes cardPulse { 0%, 3% { opacity: 0; transform: scale(.4); } 6% { opacity: .9; transform: scale(.7); } 14% { opacity: 0; transform: scale(1.8); } 100% { opacity: 0; transform: scale(1.8); } }
+
+/* 6: LinkedIn */
+.li-img {
+  height: auto; min-height: 74px; border-radius: 6px; margin-bottom: 6px; padding: 9px 11px;
+  display: flex; flex-direction: column; justify-content: center; gap: 3px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+.li-img-a { background: #f4f0e4; border-left: 3px solid #b98d2c; color: #1d1d1d; }
+.li-img-b { background: #eef3f8; border-left: 3px solid #0A66C2; color: #1d1d1d; }
+.li-quote-k { font-size: 8.5px; font-weight: 700; letter-spacing: .12em; color: #6b5a22; }
+.li-img-b .li-quote-k { color: #0A66C2; }
+.li-img b { font-size: 12.5px; line-height: 1.25; font-weight: 700; }
+.li-img small { font-size: 10px; color: #555; }
+.li-draft, .draft-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+.draft-text { font-size: 16.5px; line-height: 1.45; color: var(--ink); }
+
+/* 7: Scout original dark thumbnails + stronger edge fade */
+.scout-feed {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+}
+.yt-thumb {
+  height: 150px; padding: 12px; gap: 4px;
+  background: linear-gradient(160deg, #201e16, #15130d);
+  border: 1px solid rgba(238,237,232,0.12);
+}
+.yt-thumb::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 85% 10%, rgba(230,194,84,0.10), transparent 60%),
+              repeating-linear-gradient(0deg, rgba(238,237,232,0.025) 0 1px, transparent 1px 14px);
+}
+.yt-thumb > * { position: relative; }
+.yt-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
+.yt-tag { font-family: var(--narrow); font-weight: 700; font-size: 10.5px; letter-spacing: .16em; color: var(--gold); border: 1px solid rgba(230,194,84,.4); padding: 2px 7px; border-radius: 999px; }
+.yt-dur { font-family: var(--narrow); font-weight: 700; font-size: 11px; letter-spacing: .04em; color: #eeede8; background: rgba(0,0,0,.6); border: 1px solid rgba(238,237,232,.14); padding: 2px 6px; border-radius: 5px; }
+.yt-play { top: 50%; right: auto; left: 50%; transform: translate(-50%, -70%); width: 34px; height: 34px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.yt-thumb b { text-shadow: none; color: var(--ink); }
+.yt-thumb small { font-family: var(--narrow); font-weight: 700; letter-spacing: .04em; font-size: 12px; opacity: 1; color: var(--meta); }
+.yt-handle { color: var(--muted); }
+.th-a, .th-b, .th-c, .th-d { background: linear-gradient(160deg, #201e16, #15130d); }
+.th-b::before, .th-d::before { background: radial-gradient(120% 90% at 15% 10%, rgba(230,194,84,0.10), transparent 60%), repeating-linear-gradient(90deg, rgba(238,237,232,0.025) 0 1px, transparent 1px 14px); }
+
+/* 8: Notion dark mode */
+.notion-card { background: #191919; color: #e6e6e4; border: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+.nc-top { background: #191919; border-bottom-color: rgba(255,255,255,0.07); }
+.nc-logo svg rect { fill: #2a2a2a; stroke: rgba(255,255,255,0.14); }
+.nc-logo svg path { fill: #e6e6e4; }
+.nc-top b { color: #e6e6e4; }
+.nc-toggle { background: #252525; }
+.nc-tab { color: #9b9b9b; }
+.nc-tab.is-active { background: var(--gold); color: #14120b; }
+.nc-tile { background: #222222; border-color: rgba(255,255,255,0.07); padding: 14px 16px; }
+.nc-k { display: flex; align-items: center; gap: 7px; color: var(--gold); margin-bottom: 10px; }
+.nc-ico { flex: none; color: var(--gold); }
+.nc-time { margin-left: auto; color: #8F887A; letter-spacing: .06em; font-size: 12px; text-transform: none; }
+.nc-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.05); font-size: 14.5px; color: #d4d4d2; }
+.nc-line span { min-width: 0; }
+.nc-meta { font-style: normal; font-family: var(--narrow); font-weight: 700; font-size: 12.5px; letter-spacing: .04em; color: #9b9b9b; white-space: nowrap; }
+.nc-pill { font-style: normal; font-family: var(--narrow); font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); color: #b5b5b3; background: rgba(255,255,255,0.03); }
+.nc-pill.gold { color: #14120b; background: var(--gold); border-color: var(--gold); }
+.nc-pill.warn { color: var(--gold); border-color: rgba(230,194,84,.45); }
+.nc-body { min-height: 0; }
+.chat-bubble.me { background: #2a2a2a; color: #e6e6e4; }
+.chat-bubble.ai { background: #222; border-color: rgba(255,255,255,0.08); color: #d4d4d2; }
+.chat-bubble { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+.chat-empty { color: #8a8a88; }
+
+/* 11: breathing room above Clawd on Scout + Morning Brief */
+#slide-07 .clawd-split, #slide-08 .clawd-split { margin-top: calc(40px + 16px); }
+
+/* 12: offer */
+.price-once { white-space: nowrap; }
+.founder { margin: 18px 0 0; }
+.founder-quote { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ink); margin: 0 0 4px; }
+.founder-name { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--meta); margin: 0; }
+
+@media (max-width: 820px) {
+  .clawd-hero { margin-top: 52px; }
+  /* email: 3 rows per inbox so the gold heads-up fits in 844px */
+  .ib-row.s4, .ib-row.s5, .ib-row.p4, .ib-row.p5 { display: none; }
+  .slide-email { padding-top: 92px; }
+  .email-stage-wrap { gap: 12px; margin-top: 18px; }
+  .ib-head { padding: 11px 14px; }
+  .ai-callout { margin-top: 14px; }
+  .clawd-email { margin-top: 6px; }
+  /* internships: clearance above conductor Clawd */
+  .clawd-intern { margin-top: 24px; }
+  .course-card { height: 104px; }
+  .cc-thumb { height: 36px; margin: 0 -8px 7px; }
+  .cc-term { left: 6px; bottom: 5px; font-size: 9px; padding: 1px 5px; }
+  .cc-menu { right: 6px; top: 3px; font-size: 13px; }
+  .course-card .cc-meta { font-size: 9.5px; margin-top: 3px; }
+  .price-head { font-size: 60px; }
+  .founder-quote { font-size: 16px; }
+  #slide-07 .clawd-split, #slide-08 .clawd-split { margin-top: 46px; }
+}
+
+/* v6b: clearance fixes after overlap checks */
+.clawd-hero { margin-top: 86px; }
+/* telescope sparkles rise ~230px above the slot top on desktop; park Clawd lower so they stay under ON DAY ONE. */
+.clawd-notion { margin-top: 190px; }
+#slide-07 .clawd-split { margin-top: 150px; }
+#slide-08 .clawd-split { margin-top: 96px; }
+/* scout thumbnails: play button sits in the top row, never over the title */
+.yt-thumb .yt-play { position: static; transform: none; width: 26px; height: 26px; flex: none; margin: 0 8px 0 auto; box-shadow: none; }
+.yt-top { gap: 0; }
+.yt-top .yt-dur { margin-left: 8px; }
+@media (min-width: 821px) {
+  .clawd-notion { margin-top: 190px; }
+}
+@media (max-width: 820px) {
+  .clawd-hero { margin-top: 56px; }
+  .clawd-notion { margin: 120px auto 0; }
+  #slide-07 .clawd-split, #slide-08 .clawd-split { margin-top: 46px; }
+  .clawd-intern { margin-top: 32px; }
+}
+
+/* v6c */
+.clawd-notion { margin-top: 250px; }
+@media (min-width: 821px) { .clawd-notion { margin-top: 250px; } }
+@media (max-width: 820px) { .clawd-notion { margin-top: 180px; } }
+
+/* v6d: mobile Canvas file pills — stack cleanly, no overlap */
+@media (max-width: 820px) {
+  .fp-1 { left: 14px; top: 150px; }
+  .fp-2 { left: auto; right: 14px; top: 150px; margin-left: 0; }
+  .fp-3 { left: auto; right: 14px; top: 192px; }
+  .yt-thumb { height: 132px; }
+}
+
+/* v6e: founder quote fits one line on mobile */
+@media (max-width: 820px) {
+  .founder-quote { font-size: clamp(11px, 3.2vw, 12.5px); white-space: nowrap; letter-spacing: -0.005em; }
+  .founder-name { font-size: 13px; }
+}
