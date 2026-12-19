@@ -16,36 +16,138 @@
   <header class="top-nav" id="top-nav">
     <a href="#sec-hero" class="nav-logo wipe-item" data-wipe="logo">SECOND BRAIN</a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#sec-day" class="nav-link wipe-item" data-wipe="nav">WHAT IT DOES</a>
+      <a href="#sec-plug" class="nav-link wipe-item" data-wipe="nav">PLUG-IN</a>
+      <a href="#sec-workflows" class="nav-link wipe-item" data-wipe="nav">WORKFLOWS</a>
       <a href="#sec-notion" class="nav-link wipe-item" data-wipe="nav">NOTION OS</a>
       <a href="#sec-finale" class="nav-link wipe-item" data-wipe="nav">AGENTS</a>
-      <a href="#checkout" class="nav-link wipe-item" data-wipe="nav" data-open-checkout>PRICING</a>
+      <a href="#sec-kit" class="nav-link wipe-item" data-wipe="nav">FAQ</a>
     </nav>
     <a href="#checkout" class="cta-pill nav-cta wipe-item" data-wipe="pill" data-open-checkout>GET IT — $29</a>
   </header>
 
-  <!-- Pinned Middle Layer: Clawd (z-20) — sits between Back Layer (z-10) and Front Accent Layer (z-30) -->
+  <!-- Pinned Middle Layer: ONE Unified Inline SVG Clawd Rig (z-20) -->
   <div class="clawd-pin-layer" id="clawd-pin-layer" aria-hidden="true">
     <div class="clawd-rig" id="clawd-rig">
       <div class="clawd-shadow" id="clawd-shadow"></div>
-      <div class="clawd-sprites" id="clawd-sprites">
-        <img class="clawd-pose is-active" data-pose="0" src="assets/clawd-waving.svg" alt="Clawd waving" />
-        <img class="clawd-pose" data-pose="1" src="assets/clawd-working.svg" alt="Clawd typing" />
-        <img class="clawd-pose" data-pose="2" src="assets/clawd-reading.svg" alt="Clawd reading" />
-        <img class="clawd-pose" data-pose="3" src="assets/clawd-cheer.svg" alt="Clawd celebrating" />
-      </div>
-      <div class="clawd-pose-tag" id="clawd-pose-tag">READY TO RUN</div>
+      <svg id="clawd-svg" class="clawd-svg" viewBox="-26 -28 54 34" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-label="Clawd">
+        <!-- Cheer Sparkles (Screen 4) -->
+        <g id="cl-cheer-sparkles" opacity="0">
+          <rect x="-15" y="-23" width="2" height="2" fill="#e6c254" />
+          <rect x="13" y="-24" width="2" height="2" fill="#e6c254" />
+          <rect x="0" y="-25" width="2" height="2" fill="#eeede8" />
+          <rect x="-19" y="-17" width="1.5" height="1.5" fill="#e6c254" />
+          <rect x="17" y="-18" width="1.5" height="1.5" fill="#e6c254" />
+        </g>
+
+        <!-- Main Clawd Body Group (breathes + reacts) -->
+        <g id="cl-body-wrap">
+          <!-- 4 Official Blocky Legs (y = -4..0) -->
+          <rect x="-9" y="-4" width="2" height="4" fill="#BE6848" />
+          <rect x="-5" y="-4" width="2" height="4" fill="#D77757" />
+          <rect x="1" y="-4" width="2" height="4" fill="#D77757" />
+          <rect x="6" y="-4" width="2" height="4" fill="#D77757" />
+
+          <!-- Official Left Arm (pivot at -9, -10) -->
+          <g id="cl-arm-l">
+            <rect x="-12" y="-12" width="3" height="4" fill="#BE6848" />
+          </g>
+
+          <!-- Official Right Arm (pivot at 8, -10) -->
+          <g id="cl-arm-r">
+            <rect x="7" y="-12" width="1" height="4" fill="#BE6848" />
+            <rect x="8" y="-12" width="3" height="4" fill="#D77757" />
+          </g>
+
+          <!-- Official Blocky Torso (x = -9..8, y = -16..-4) -->
+          <rect x="-9" y="-16" width="3" height="12" fill="#BE6848" />
+          <rect x="-6" y="-16" width="14" height="12" fill="#D77757" />
+
+          <!-- Official Single Blocky Black Eyes (2x2 each) -->
+          <g id="cl-eyes">
+            <rect id="cl-eye-l" x="-4" y="-14" width="2" height="2" fill="#000000" />
+            <rect id="cl-eye-r" x="5" y="-14" width="2" height="2" fill="#000000" />
+          </g>
+        </g>
+
+        <!-- PROP 1 (Screen 0): Coffee Mug + Animated Steam Wisps -->
+        <g id="cl-prop-coffee" opacity="1">
+          <!-- Steam wisps -->
+          <g id="cl-steam">
+            <rect id="cl-steam-1" x="11" y="-21" width="1" height="2" fill="#eeede8" opacity="0.7" />
+            <rect id="cl-steam-2" x="13" y="-23" width="1" height="3" fill="#e6c254" opacity="0.75" />
+            <rect id="cl-steam-3" x="15" y="-20" width="1" height="2" fill="#eeede8" opacity="0.6" />
+          </g>
+          <!-- Mug body -->
+          <rect x="10" y="-17" width="6" height="6" fill="#f5efe4" />
+          <rect x="10" y="-17" width="6" height="1" fill="#4a2c18" />
+          <rect x="10" y="-14" width="6" height="1.5" fill="#D77757" />
+          <!-- Mug handle -->
+          <rect x="16" y="-16" width="2" height="1" fill="#f5efe4" />
+          <rect x="17" y="-15" width="1" height="2" fill="#f5efe4" />
+          <rect x="16" y="-13" width="2" height="1" fill="#f5efe4" />
+        </g>
+
+        <!-- PROP 2 (Screen 1): Open Book / Syllabus -->
+        <g id="cl-prop-book" opacity="0">
+          <!-- Book outer cover -->
+          <rect x="-11" y="-9" width="21" height="8" fill="#2e3444" />
+          <!-- Left page -->
+          <rect x="-10" y="-10" width="9" height="8" fill="#f5efe4" />
+          <rect x="-8.5" y="-8" width="6" height="1" fill="#626a8a" />
+          <rect x="-8.5" y="-6" width="5" height="1" fill="#626a8a" />
+          <rect x="-8.5" y="-4" width="6" height="1" fill="#626a8a" />
+          <!-- Spine -->
+          <rect x="-1" y="-10" width="1" height="9" fill="#c9bfa9" />
+          <!-- Right page -->
+          <rect x="0" y="-10" width="9" height="8" fill="#eeede8" />
+          <rect x="1.5" y="-8" width="6" height="1" fill="#626a8a" />
+          <rect x="1.5" y="-6" width="5" height="1" fill="#D77757" />
+          <rect x="1.5" y="-4" width="6" height="1" fill="#626a8a" />
+          <!-- Mustard bookmark ribbon -->
+          <rect x="6" y="-11" width="1.5" height="4" fill="#e6c254" />
+        </g>
+
+        <!-- PROP 3 (Screens 2-3): Sleek Dark Laptop with Opening Lid & Glowing Code -->
+        <g id="cl-prop-laptop" opacity="0">
+          <!-- Screen lid (scales open from hinge at y=-5) -->
+          <g id="cl-laptop-lid">
+            <rect x="5" y="-15" width="14" height="10" fill="#2b2f3a" />
+            <rect x="6" y="-14" width="12" height="8" fill="#12151e" />
+            <!-- Glowing dashboard / code bars -->
+            <rect id="cl-code-1" x="7.5" y="-12.5" width="5" height="1" fill="#e6c254" />
+            <rect id="cl-code-2" x="7.5" y="-10.5" width="8" height="1" fill="#7ce8ac" />
+            <rect id="cl-code-3" x="7.5" y="-8.5" width="6.5" height="1" fill="#8790b0" />
+            <rect x="14" y="-12.5" width="2.5" height="1" fill="#D77757" />
+          </g>
+          <!-- Keyboard base -->
+          <rect x="3" y="-5" width="17" height="2" fill="#3a3f4d" />
+          <rect x="4" y="-4.5" width="12" height="0.8" fill="#8790b0" opacity="0.55" />
+          <!-- Subtle screen glow -->
+          <rect x="6" y="-5" width="12" height="1" fill="#e6c254" opacity="0.35" />
+        </g>
+      </svg>
+      <div class="clawd-pose-tag" id="clawd-pose-tag">MORNING BRIEF</div>
     </div>
   </div>
 
-  <!-- Front Accent Layer (z-30) — solid mustard Anton headlines & CTA pills that sit IN FRONT of Clawd -->
-  <div class="front-layer" id="front-layer" aria-hidden="false">
-    <!-- Section 1 Front Accent -->
+  <!-- Front Accent Layer (z-30) — Solid Mustard Headlines & CTAs IN FRONT of Clawd -->
+  <div class="front-layer" id="front-layer">
+    <!-- Screen 1 Front Accent -->
     <div class="front-slot" data-front-sec="1">
       <div class="front-sec1-wrap">
         <div class="solid-headline right-align">
-          <span>RUNS</span>
-          <span>YOUR DAY</span>
+          <span>PLUG IT</span>
+          <span>INTO EVERYTHING.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2 Front Accent -->
+    <div class="front-slot" data-front-sec="2">
+      <div class="front-sec2-wrap">
+        <div class="solid-headline right-align">
+          <span>ONE</span>
+          <span>BRAIN.</span>
         </div>
         <div class="front-cta-row right-align">
           <a href="#checkout" class="cta-pill solid-cta" data-open-checkout>GET IT — $29</a>
@@ -53,9 +155,9 @@
       </div>
     </div>
 
-    <!-- Section 3 Front Accent -->
-    <div class="front-slot" data-front-sec="3">
-      <div class="front-sec3-wrap">
+    <!-- Screen 4 Front Accent -->
+    <div class="front-slot" data-front-sec="4">
+      <div class="front-sec4-wrap">
         <div class="solid-headline right-align">
           <span>WORKS WITH</span>
           <span>YOUR AI.</span>
@@ -67,44 +169,40 @@
     </div>
   </div>
 
-  <!-- Main 4-Section Scroll Document (Back Layer z-10) -->
+  <!-- Main 6-Screen Scroll Document (Back Layer z-10) -->
   <main class="page-track" id="page-track">
 
-    <!-- ==================== SECTION 0: HERO ==================== -->
+    <!-- ==================== SCREEN 0: HERO ==================== -->
     <section class="sec sec-hero" id="sec-hero" data-sec="0">
-      <!-- WebGL Liquid-Wipe Hero Stage -->
       <canvas class="hero-canvas" id="hero-canvas" aria-label="Second Brain / Autopilot hero display"></canvas>
-      <!-- Invisible click target over giant word to trigger liquid wipe -->
       <button class="hero-word-trigger" id="hero-word-trigger" type="button" aria-label="Switch hero headline between Second Brain and Autopilot"></button>
 
-      <!-- Floating 1.5x Parallax Card #1: Canvas LMS -->
-      <article class="float-card card-canvas" data-parallax="1.5" data-sec-anchor="0" data-base-rot="-2.5">
-        <div class="fc-head">
-          <span class="fc-badge fc-canvas-badge">C</span>
-          <div class="fc-meta">
-            <span class="fc-app">CANVAS LMS</span>
-            <span class="fc-sub">Synced 7:30 AM</span>
-          </div>
-          <span class="fc-pill fc-pill-red">2 DUE</span>
+      <!-- Subtle Floating Real App Badges on Hero (Gmail, Notion, Canvas) -->
+      <div class="app-badge hero-b-gmail" data-parallax="1.5" data-sec-anchor="0" data-base-rot="-6">
+        <div class="ab-icon">
+          <svg viewBox="0 0 32 32" width="32" height="32"><path fill="#4285F4" d="M4 24.5V12l5 4v9.5H6a2 2 0 0 1-2-2z"/><path fill="#34A853" d="M23 25.5V16l5-4v12.5a2 2 0 0 1-2 2h-3z"/><path fill="#FBBC05" d="M23 16V9.2l3.4-2.5A2 2 0 0 1 28 8.3V12l-5 4z"/><path fill="#EA4335" d="M9 16V9.2l7 5.3 7-5.3V16l-7 5.2L9 16z"/><path fill="#C5221F" d="M4 12V8.3a2 2 0 0 1 1.6-1.6L9 9.2V16l-5-4z"/></svg>
         </div>
-        <ul class="fc-list">
-          <li>
-            <span class="fc-dot dot-red"></span>
-            <span class="fc-item-title">ECON 401 Midterm</span>
-            <span class="fc-item-time">Thu 10:00</span>
-          </li>
-          <li>
-            <span class="fc-dot dot-amber"></span>
-            <span class="fc-item-title">CS 281 Project 3</span>
-            <span class="fc-item-time">Fri 11:59</span>
-          </li>
-        </ul>
-      </article>
+        <span>Gmail</span>
+      </div>
+
+      <div class="app-badge hero-b-canvas" data-parallax="1.5" data-sec-anchor="0" data-base-rot="5">
+        <div class="ab-icon">
+          <svg viewBox="0 0 32 32" width="32" height="32"><g fill="#E13F2B"><circle cx="16" cy="5.5" r="2.6"/><circle cx="23.4" cy="8.6" r="2.6"/><circle cx="26.5" cy="16" r="2.6"/><circle cx="23.4" cy="23.4" r="2.6"/><circle cx="16" cy="26.5" r="2.6"/><circle cx="8.6" cy="23.4" r="2.6"/><circle cx="5.5" cy="16" r="2.6"/><circle cx="8.6" cy="8.6" r="2.6"/><circle cx="16" cy="11.2" r="1.4"/><circle cx="19.4" cy="12.6" r="1.4"/><circle cx="20.8" cy="16" r="1.4"/><circle cx="19.4" cy="19.4" r="1.4"/><circle cx="16" cy="20.8" r="1.4"/><circle cx="12.6" cy="19.4" r="1.4"/><circle cx="11.2" cy="16" r="1.4"/><circle cx="12.6" cy="12.6" r="1.4"/></g></svg>
+        </div>
+        <span>Canvas</span>
+      </div>
+
+      <div class="app-badge hero-b-notion" data-parallax="1.5" data-sec-anchor="0" data-base-rot="-4">
+        <div class="ab-icon">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#eeede8"/><path fill="#14120b" d="M10.2 22.8V9.2h3l6.1 8.8V9.2h2.6v13.6h-2.9l-6.2-9v9h-2.6z"/></svg>
+        </div>
+        <span>Notion</span>
+      </div>
 
       <!-- Hero Bottom-Left Copy + CTA -->
       <div class="hero-bottom">
         <p class="hero-copy wipe-item" data-wipe="copy">
-          AI that runs your life, not your homework. One setup that turns your AI into a real daily student operator.
+          AI that runs your life, not your homework.
         </p>
         <div class="hero-actions">
           <a href="#checkout" class="cta-pill hero-cta wipe-item" data-wipe="pill" data-open-checkout>GET IT — $29</a>
@@ -118,155 +216,257 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 1: RUNS YOUR DAY ==================== -->
-    <section class="sec sec-day" id="sec-day" data-sec="1">
+    <!-- ==================== SCREEN 1: THE PROBLEM -> THE PLUG-IN (ALL 8 REAL APP LOGOS) ==================== -->
+    <section class="sec sec-plug" id="sec-plug" data-sec="1">
       <div class="sec-inner">
         <h2 class="outline-headline sec1-outline">
-          <span>CANVAS.</span>
-          <span>LINKEDIN.</span>
-          <span>SPACEX.</span>
+          <span>YOUR AI IS</span>
+          <span>TRAPPED IN</span>
+          <span>A CHAT BOX.</span>
         </h2>
 
-        <!-- Floating 1.5x Parallax Card #2: LinkedIn Feed / Outreach -->
-        <article class="float-card card-linkedin" data-parallax="1.5" data-sec-anchor="1" data-base-rot="2.2">
-          <div class="fc-head">
-            <span class="fc-badge fc-li-badge">in</span>
-            <div class="fc-meta">
-              <span class="fc-app">LINKEDIN OUTREACH</span>
-              <span class="fc-sub">Marcus Chen · UMich '21</span>
-            </div>
+        <!-- 8 Real Vector SVG App Logos flying past at 1.5x parallax -->
+        <div class="app-badge p1-gmail" data-parallax="1.5" data-sec-anchor="1" data-base-rot="-7">
+          <div class="ab-icon">
+            <svg viewBox="0 0 32 32" width="34" height="34"><path fill="#4285F4" d="M4 24.5V12l5 4v9.5H6a2 2 0 0 1-2-2z"/><path fill="#34A853" d="M23 25.5V16l5-4v12.5a2 2 0 0 1-2 2h-3z"/><path fill="#FBBC05" d="M23 16V9.2l3.4-2.5A2 2 0 0 1 28 8.3V12l-5 4z"/><path fill="#EA4335" d="M9 16V9.2l7 5.3 7-5.3V16l-7 5.2L9 16z"/><path fill="#C5221F" d="M4 12V8.3a2 2 0 0 1 1.6-1.6L9 9.2V16l-5-4z"/></svg>
           </div>
-          <p class="fc-quote">"Hey Marcus — saw your team's flight-software note. Would love 10 min to ask about..."</p>
-          <div class="fc-foot">
-            <span class="fc-pill fc-pill-gold">Draft ready — You hit send</span>
-          </div>
-        </article>
+          <span>Gmail</span>
+        </div>
 
-        <!-- Floating 1.5x Parallax Card #3: SpaceX Internship Job App -->
-        <article class="float-card card-spacex" data-parallax="1.5" data-sec-anchor="1" data-base-rot="-1.8">
-          <div class="fc-head">
-            <span class="fc-badge fc-spx-badge">X</span>
-            <div class="fc-meta">
-              <span class="fc-app">SPACEX CAREERS</span>
-              <span class="fc-sub">Software Eng Intern · Summer</span>
-            </div>
-            <span class="fc-pill fc-pill-green">94% FIT</span>
+        <div class="app-badge p1-canvas" data-parallax="1.5" data-sec-anchor="1" data-base-rot="6">
+          <div class="ab-icon">
+            <svg viewBox="0 0 32 32" width="34" height="34"><g fill="#E13F2B"><circle cx="16" cy="5.5" r="2.6"/><circle cx="23.4" cy="8.6" r="2.6"/><circle cx="26.5" cy="16" r="2.6"/><circle cx="23.4" cy="23.4" r="2.6"/><circle cx="16" cy="26.5" r="2.6"/><circle cx="8.6" cy="23.4" r="2.6"/><circle cx="5.5" cy="16" r="2.6"/><circle cx="8.6" cy="8.6" r="2.6"/><circle cx="16" cy="11.2" r="1.4"/><circle cx="19.4" cy="12.6" r="1.4"/><circle cx="20.8" cy="16" r="1.4"/><circle cx="19.4" cy="19.4" r="1.4"/><circle cx="16" cy="20.8" r="1.4"/><circle cx="12.6" cy="19.4" r="1.4"/><circle cx="11.2" cy="16" r="1.4"/><circle cx="12.6" cy="12.6" r="1.4"/></g></svg>
           </div>
-          <div class="fc-tags">
-            <span>Tailored resume</span>
-            <span>Cover draft</span>
-          </div>
-        </article>
+          <span>Canvas</span>
+        </div>
 
-        <!-- Floating 1.5x Parallax Card #4: Scout Web Search -->
-        <article class="float-card card-scout" data-parallax="1.5" data-sec-anchor="1" data-base-rot="1.6">
-          <div class="fc-head">
-            <span class="fc-badge fc-scout-badge">S</span>
-            <div class="fc-meta">
-              <span class="fc-app">SCOUT · DAILY AI RADAR</span>
-              <span class="fc-sub">Top AI threads &amp; papers today</span>
-            </div>
+        <div class="app-badge p1-linkedin" data-parallax="1.5" data-sec-anchor="1" data-base-rot="-4">
+          <div class="ab-icon">
+            <svg viewBox="0 0 32 32" width="34" height="34"><rect x="3" y="3" width="26" height="26" rx="6" fill="#0A66C2"/><circle cx="10.2" cy="10.4" r="2.1" fill="#fff"/><rect x="8.4" y="14" width="3.6" height="10.2" rx="0.6" fill="#fff"/><path fill="#fff" d="M14.4 14h3.4v1.5h.1c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.3 4.3 5.4v5.1h-3.6v-4.5c0-1.1 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.4v4.6h-3.6V14z"/></svg>
           </div>
-          <div class="fc-search-bar">
-            <span class="fc-search-icon">&#8981;</span>
-            <span>agent workflows · student founders · 3 hits</span>
+          <span>LinkedIn</span>
+        </div>
+
+        <div class="app-badge p1-granola" data-parallax="1.5" data-sec-anchor="1" data-base-rot="8">
+          <div class="ab-icon">
+            <svg viewBox="0 0 32 32" width="34" height="34"><rect x="3" y="3" width="26" height="26" rx="7" fill="#2B5B45"/><circle cx="16" cy="14" r="5.2" fill="none" stroke="#F4EFE6" stroke-width="2.8"/><path fill="none" stroke="#F4EFE6" stroke-width="2.8" stroke-linecap="round" d="M21.2 14v5.6c0 2.7-2.2 4.6-5.2 4.6-1.9 0-3.5-.7-4.5-1.8"/><circle cx="22.4" cy="9.2" r="1.5" fill="#e6c254"/></svg>
           </div>
-        </article>
+          <span>Granola</span>
+        </div>
+
+        <div class="app-badge p1-drive" data-parallax="1.5" data-sec-anchor="1" data-base-rot="5">
+          <div class="ab-icon">
+            <svg viewBox="0 0 32 32" width="34" height="34"><path fill="#0F9D58" d="M11.6 5.5L3.8 19l4.2 7.2L15.8 12.7z"/><path fill="#FBBC05" d="M20.4 5.5h-8.8l7.8 13.5h8.8z"/><path fill="#4285F4" d="M11.8 19l-3.8 7.2h16l4.2-7.2z"/></svg>
+          </div>
+          <span>Drive</span>
+        </div>
+
+        <div class="app-badge p1-calendar" data-parallax="1.5" data-sec-anchor="1" data-base-rot="-6">
+          <div class="ab-icon">
+            <svg viewBox="0 0 32 32" width="34" height="34"><rect x="4" y="4" width="24" height="24" rx="5" fill="#ffffff"/><path fill="#4285F4" d="M4 9a5 5 0 0 1 5-5h14v6H4V9z"/><path fill="#EA4335" d="M23 4a5 5 0 0 1 5 5v1h-5V4z"/><path fill="#34A853" d="M23 22h5v1a5 5 0 0 1-5 5v-6z"/><path fill="#FBBC05" d="M4 22h19v6H9a5 5 0 0 1-5-5v-1z"/><text x="16" y="20" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11.5" fill="#1a73e8">31</text></svg>
+          </div>
+          <span>Calendar</span>
+        </div>
+
+        <div class="app-badge p1-notion" data-parallax="1.5" data-sec-anchor="1" data-base-rot="4">
+          <div class="ab-icon">
+            <svg viewBox="0 0 32 32" width="34" height="34"><rect x="4" y="4" width="24" height="24" rx="5" fill="#eeede8"/><path fill="#14120b" d="M10.2 22.8V9.2h3l6.1 8.8V9.2h2.6v13.6h-2.9l-6.2-9v9h-2.6z"/></svg>
+          </div>
+          <span>Notion</span>
+        </div>
+
+        <div class="app-badge p1-github" data-parallax="1.5" data-sec-anchor="1" data-base-rot="-5">
+          <div class="ab-icon">
+            <svg viewBox="0 0 32 32" width="34" height="34"><path fill="#eeede8" fill-rule="evenodd" d="M16 4C9.37 4 4 9.37 4 16c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C24.56 25.8 28 21.3 28 16c0-6.63-5.37-12-12-12z"/></svg>
+          </div>
+          <span>GitHub</span>
+        </div>
 
         <p class="body-copy sec1-copy">
-          Pulls deadlines, preps alum outreach, tailors internship apps, and scouts the web every morning. Writes every draft. You always hit send.
+          Vanilla AI can't see your inbox, calendar, or classes. Second Brain connects it to all of them.
         </p>
       </div>
     </section>
 
-    <!-- ==================== SECTION 2: NOTION SECOND BRAIN OS ==================== -->
-    <section class="sec sec-notion" id="sec-notion" data-sec="2">
+    <!-- ==================== SCREEN 2: LIVE STUDENT WORKFLOWS ==================== -->
+    <section class="sec sec-workflows" id="sec-workflows" data-sec="2">
       <div class="sec-inner">
-        <div class="sec2-left">
-          <h2 class="outline-headline sec2-outline">
-            <span>ONE BRAIN.</span>
-            <span>ZERO</span>
-            <span>CHAOS.</span>
+        <h2 class="outline-headline sec2-outline">
+          <span>CANVAS, GMAIL,</span>
+          <span>LINKEDIN,</span>
+          <span>GRANOLA.</span>
+        </h2>
+
+        <!-- Crisp 1.5x Parallax Student Workflow Cards (zero overlap) -->
+        <article class="float-card wf-canvas" data-parallax="1.5" data-sec-anchor="2" data-base-rot="-2">
+          <div class="fc-head">
+            <span class="fc-badge fc-canvas-badge">C</span>
+            <div class="fc-meta">
+              <span class="fc-app">CANVAS DEADLINE</span>
+              <span class="fc-sub">ECON 401 Midterm · Thu</span>
+            </div>
+            <span class="fc-pill fc-pill-gold">Synced</span>
+          </div>
+        </article>
+
+        <article class="float-card wf-linkedin" data-parallax="1.5" data-sec-anchor="2" data-base-rot="2.2">
+          <div class="fc-head">
+            <span class="fc-badge fc-li-badge">in</span>
+            <div class="fc-meta">
+              <span class="fc-app">RECRUITER DRAFT</span>
+              <span class="fc-sub">Marcus Chen · UMich '21</span>
+            </div>
+            <span class="fc-pill fc-pill-gold">You hit send</span>
+          </div>
+        </article>
+
+        <article class="float-card wf-spacex" data-parallax="1.5" data-sec-anchor="2" data-base-rot="-1.6">
+          <div class="fc-head">
+            <span class="fc-badge fc-spx-badge">X</span>
+            <div class="fc-meta">
+              <span class="fc-app">SPACEX INTERNSHIP</span>
+              <span class="fc-sub">SWE Intern · Resume + Cover</span>
+            </div>
+            <span class="fc-pill fc-pill-green">94% FIT</span>
+          </div>
+        </article>
+
+        <article class="float-card wf-granola" data-parallax="1.5" data-sec-anchor="2" data-base-rot="1.8">
+          <div class="fc-head">
+            <span class="fc-badge fc-granola-badge">g</span>
+            <div class="fc-meta">
+              <span class="fc-app">GRANOLA → NOTION</span>
+              <span class="fc-sub">CS 281 Lecture · 4 key takeaways</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="float-card wf-scout" data-parallax="1.5" data-sec-anchor="2" data-base-rot="-2.2">
+          <div class="fc-head">
+            <span class="fc-badge fc-scout-badge">S</span>
+            <div class="fc-meta">
+              <span class="fc-app">SCOUT AI RADAR</span>
+              <span class="fc-sub">Top AI papers &amp; threads today</span>
+            </div>
+          </div>
+        </article>
+
+        <p class="body-copy sec2-copy">
+          Deadlines pulled, lecture notes filed, internships tracked, outreach prepped. Writes every draft. You always hit send.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: INTERACTIVE NOTION SECOND BRAIN OS CARD ==================== -->
+    <section class="sec sec-notion" id="sec-notion" data-sec="3">
+      <div class="sec-inner">
+        <div class="sec3-left">
+          <h2 class="outline-headline sec3-outline">
+            <span>SEE THE</span>
+            <span>DIFFERENCE</span>
+            <span>ON DAY ONE.</span>
           </h2>
-          <p class="body-copy sec2-copy">
-            Everything lands in one clean Notion workspace — your 7:30 AM daily brief, prioritized tasks, finals battle plan, and color-coded calendar blocks.
+          <p class="body-copy sec3-copy">
+            Toggle between out-of-the-box AI and a connected Second Brain OS workspace.
           </p>
         </div>
 
-        <!-- Big Rounded Notion Second Brain OS Dashboard Card -->
-        <div class="notion-card" aria-label="Notion Second Brain OS Dashboard">
+        <!-- Big Rounded Interactive Notion Card (40px desktop / 26px mobile) -->
+        <div class="notion-card" id="notion-card" data-mode="connected">
           <div class="nc-topbar">
             <div class="nc-dots"><span></span><span></span><span></span></div>
-            <span class="nc-crumb">Second Brain OS / Daily Brief</span>
-            <span class="nc-status">● Synced 7:30 AM</span>
+            <!-- Interactive 2-Tab Pill Toggle -->
+            <div class="nc-toggle" role="tablist" aria-label="Compare Second Brain vs Out-of-the-box AI">
+              <button class="nc-tab is-active" id="tab-connected" type="button" role="tab" aria-selected="true" data-mode="connected">With Second Brain</button>
+              <button class="nc-tab" id="tab-vanilla" type="button" role="tab" aria-selected="false" data-mode="vanilla">Out-of-the-box AI</button>
+            </div>
           </div>
-          <div class="nc-body">
-            <aside class="nc-sidebar">
-              <div class="nc-ws">Second Brain OS</div>
-              <div class="nc-nav-item is-active">☀ Daily Brief</div>
-              <div class="nc-nav-item">✓ Tasks <span class="nc-count">3</span></div>
-              <div class="nc-nav-item">⚡ Finals Battle Plan</div>
-              <div class="nc-nav-item">📅 Calendar System</div>
-              <div class="nc-nav-item">✉ Drafts Queue</div>
-            </aside>
-            <div class="nc-main">
-              <div class="nc-brief-head">
-                <div>
-                  <div class="nc-kicker">GOOD MORNING · 7:30 AM BRIEF</div>
-                  <div class="nc-title">3 priorities. Zero surprises.</div>
-                </div>
-                <span class="nc-pill">Drafts Only</span>
-              </div>
 
-              <div class="nc-grid">
-                <div class="nc-panel">
-                  <div class="nc-panel-label">TODAY'S TOP TASKS</div>
-                  <div class="nc-task">
-                    <span class="nc-check"></span>
-                    <span>ECON 401 problem set</span>
-                    <em class="nc-tag tag-acad">Academics</em>
+          <!-- VIEW A: WITH SECOND BRAIN (DEFAULT) -->
+          <div class="nc-view nc-view-connected is-active" id="view-connected">
+            <div class="nc-body">
+              <aside class="nc-sidebar">
+                <div class="nc-ws">Second Brain OS</div>
+                <div class="nc-nav-item is-active">☀ Daily Brief</div>
+                <div class="nc-nav-item">✓ Tasks <span class="nc-count">3</span></div>
+                <div class="nc-nav-item">⚡ Finals Plan</div>
+                <div class="nc-nav-item">📅 Calendar</div>
+                <div class="nc-nav-item">✉ Drafts <span class="nc-count">2</span></div>
+              </aside>
+              <div class="nc-main">
+                <div class="nc-brief-head">
+                  <div>
+                    <div class="nc-kicker">LIVE SYNCED · 7:30 AM BRIEF</div>
+                    <div class="nc-title">Today is already sorted.</div>
                   </div>
-                  <div class="nc-task">
-                    <span class="nc-check"></span>
-                    <span>Review SpaceX cover draft</span>
-                    <em class="nc-tag tag-net">Draft ready</em>
-                  </div>
-                  <div class="nc-task">
-                    <span class="nc-check"></span>
-                    <span>Send Prof. Miller reply</span>
-                    <em class="nc-tag tag-net">You hit send</em>
-                  </div>
+                  <span class="nc-pill">Drafts Only</span>
                 </div>
 
-                <div class="nc-panel">
-                  <div class="nc-panel-label">TODAY'S BLOCKS</div>
-                  <div class="nc-cal cal-basil">
-                    <strong>6:00 AM</strong>
-                    <span>🚣 Crew Practice</span>
+                <div class="nc-grid">
+                  <div class="nc-panel">
+                    <div class="nc-panel-label">SYNCED FROM CANVAS &amp; GRANOLA</div>
+                    <div class="nc-task">
+                      <span class="nc-check"></span>
+                      <span>ECON 401 Midterm auto-scheduled</span>
+                      <em class="nc-tag tag-acad">Canvas</em>
+                    </div>
+                    <div class="nc-task">
+                      <span class="nc-check"></span>
+                      <span>CS 281 lecture notes filed</span>
+                      <em class="nc-tag tag-green">Granola</em>
+                    </div>
+                    <div class="nc-task">
+                      <span class="nc-check"></span>
+                      <span>Recruiter reply ready for review</span>
+                      <em class="nc-tag tag-net">You hit send</em>
+                    </div>
                   </div>
-                  <div class="nc-cal cal-grape">
-                    <strong>1:30 PM</strong>
-                    <span>🧠 Deep Work · CS 281</span>
-                  </div>
-                  <div class="nc-cal cal-banana">
-                    <strong>7:00 PM</strong>
-                    <span>🍜 Dinner w/ friends</span>
+
+                  <div class="nc-panel">
+                    <div class="nc-panel-label">COLOR-CODED CALENDAR</div>
+                    <div class="nc-cal cal-basil">
+                      <strong>6:00 AM</strong>
+                      <span>🚣 Crew Practice</span>
+                    </div>
+                    <div class="nc-cal cal-grape">
+                      <strong>1:30 PM</strong>
+                      <span>🧠 Deep Work · CS 281</span>
+                    </div>
+                    <div class="nc-cal cal-banana">
+                      <strong>7:00 PM</strong>
+                      <span>🍜 Dinner w/ friends</span>
+                    </div>
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- VIEW B: OUT-OF-THE-BOX AI -->
+          <div class="nc-view nc-view-vanilla" id="view-vanilla" hidden>
+            <div class="vanilla-chat">
+              <div class="vc-badge">EMPTY CHAT WINDOW · NO CONTEXT</div>
+              <div class="vc-msg vc-user">
+                <span class="vc-who">YOU</span>
+                <p>Here's my syllabus PDF, 14 emails, and calendar screenshot again... please help</p>
+              </div>
+              <div class="vc-msg vc-ai">
+                <span class="vc-who">VANILLA AI</span>
+                <p>I don't have access to your calendar, Canvas, or inbox. Please paste everything manually to get started.</p>
+              </div>
+              <div class="vc-foot">Repeat every single morning. Zero memory. Zero sync.</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 3: FINALE — WORKS WITH YOUR AI ==================== -->
-    <section class="sec sec-finale" id="sec-finale" data-sec="3">
-      <div class="sec-inner sec3-inner">
-        <h2 class="outline-headline sec3-outline">
-          <span>PLUGS</span>
-          <span>INTO</span>
-          <span>YOUR AI.</span>
+    <!-- ==================== SCREEN 4: 3-AGENT LANDING FINALE ==================== -->
+    <section class="sec sec-finale" id="sec-finale" data-sec="4">
+      <div class="sec-inner sec4-inner">
+        <h2 class="outline-headline sec4-outline">
+          <span>NOT JUST</span>
+          <span>CLAUDE.</span>
         </h2>
 
         <!-- 3-Agent Landing Stage: GrokIdle (left) + Clawd Landing Slot (center) + ChatGPT Dot Felipe (right) -->
@@ -293,55 +493,108 @@
           </div>
         </div>
 
-        <!-- 3 Feature Blurbs -->
+        <!-- 3 Crisp Blurbs -->
         <div class="finale-blurbs">
-          <div class="blurb">
-            <h3>ONE-TIME SETUP</h3>
-            <p>$29 one-time. No subscription. Requires a paid AI plan.</p>
-          </div>
           <div class="blurb">
             <h3>DRAFTS ONLY</h3>
             <p>Writes every draft. You always hit send.</p>
           </div>
           <div class="blurb">
-            <h3>YOUR LIFE, NOT HW</h3>
+            <h3>$29 ONE-TIME</h3>
+            <p>No subscription. Requires a paid AI plan.</p>
+          </div>
+          <div class="blurb">
+            <h3>NOT YOUR HOMEWORK</h3>
             <p>AI that runs your life, not your homework.</p>
           </div>
         </div>
-
-        <!-- Independent Footer Bar -->
-        <footer class="site-footer">
-          <span>Built by Jeffrey Solomon, UMich Sophomore</span>
-          <span class="footer-sep">·</span>
-          <span>Independent product — not affiliated with Anthropic, xAI, or OpenAI.</span>
-        </footer>
       </div>
     </section>
-  </main>
 
-  <!-- Minimal #checkout Modal -->
-  <div class="modal-backdrop" id="checkout-modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
-      <button class="modal-close" id="checkout-close" type="button" aria-label="Close checkout">&times;</button>
-      <div class="modal-kicker">STUDENT AI SECOND BRAIN</div>
-      <h2 class="modal-title" id="checkout-title">$29 ONE-TIME. NO SUBSCRIPTION.</h2>
-      <p class="modal-copy">
-        Includes the Notion Second Brain OS template, operating manual, Canvas + Calendar + Outreach prompt workflows, and 15-minute setup guide for Claude, Grok Bot, or ChatGPT.
-      </p>
-      <ul class="modal-list">
-        <li>AI that runs your life, not your homework.</li>
-        <li>Writes every draft. You always hit send.</li>
-        <li>Requires a paid AI plan (Claude, Grok Bot, or ChatGPT).</li>
-      </ul>
-      <div class="modal-actions">
-        <a href="#checkout" class="cta-pill solid-cta modal-buy" id="checkout-confirm">CHECKOUT — $29</a>
-        <span class="modal-note">Checkout link plugs in here before launch.</span>
-      </div>
-      <div class="modal-foot">Independent product — not affiliated with Anthropic, xAI, or OpenAI.</div>
-    </div>
-  </div>
+    <!-- ==================== SCREEN 5: WHAT'S INSIDE THE $29 KIT + FAQ + FOOTER ==================== -->
+    <section class="sec sec-kit" id="sec-kit" data-sec="5">
+      <div class="sec-inner sec5-inner">
+        <div class="kit-grid">
+          <!-- Left Column: What's Inside + CTA + Founder Note -->
+          <div class="kit-col">
+            <div class="kit-kicker">ONE-TIME DOWNLOAD</div>
+            <h2 class="kit-headline">WHAT'S INSIDE THE $29 KIT</h2>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+            <ul class="kit-list">
+              <li>
+                <strong>Notion Second Brain OS</strong>
+                <span>Daily Brief, Tasks, Finals Battle Plan, and Color-Coded Calendar template.</span>
+              </li>
+              <li>
+                <strong>AI Operating Manual &amp; Prompts</strong>
+                <span>Exact standing rules and workflows so your AI acts like a real operator.</span>
+              </li>
+              <li>
+                <strong>10-Min App Connection Guide</strong>
+                <span>Step-by-step setup for Gmail, Calendar, Canvas, Notion, Granola, LinkedIn &amp; GitHub.</span>
+              </li>
+              <li>
+                <strong>Lifetime Updates</strong>
+                <span>Every new workflow and prompt update included — zero recurring fees.</span>
+              </li>
+            </ul>
+
+            <div class="kit-cta-box">
+              <a href="#checkout" class="cta-pill solid-cta kit-cta" data-open-checkout>GET IT — $29</a>
+              <span class="kit-micro">$29 one-time. No subscription. Requires a paid AI plan.</span>
+            </div>
+
+            <blockquote class="founder-note">
+              "I built this between 6 AM crew practice and midterms so my AI handles the admin while I actually live college."
+              <cite>— Jeffrey Solomon, UMich Sophomore</cite>
+            </blockquote>
+          </div>
+
+          <!-- Right Column: 5 Collapsed-by-Default Accordion FAQs -->
+          <div class="faq-col">
+            <div class="kit-kicker">QUESTIONS</div>
+            <h3 class="faq-heading">QUICK ANSWERS</h3>
+
+            <div class="faq-list" id="faq-list">
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false">
+                  <span>Which AI do I need?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-a" hidden>
+                  <p>Works with Claude, Grok Bot, or ChatGPT. You just need a paid AI plan on whichever one you prefer.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false">
+                  <span>Does it send emails on its own?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-a" hidden>
+                  <p>Never. Every workflow is strictly drafts-only — your AI writes the reply or outreach, and you always hit send.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false">
+                  <span>How long does setup take?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-a" hidden>
+                  <p>About 10 minutes. Duplicate the Notion Second Brain OS, paste the operating manual, and connect your apps with the included guide.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false">
+                  <span>Does it do my homework?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-a" hidden>
+                  <p>No. This is AI that runs your life, not your homework — deadlines, calendar blocks, lecture notes, and internship admin.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false">
