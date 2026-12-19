@@ -29,104 +29,15 @@
   <div class="clawd-pin-layer" id="clawd-pin-layer" aria-hidden="true">
     <div class="clawd-rig" id="clawd-rig">
       <div class="clawd-shadow" id="clawd-shadow"></div>
-      <svg id="clawd-svg" class="clawd-svg" viewBox="-26 -28 54 34" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-label="Clawd">
-        <!-- Cheer Sparkles (Screen 4) -->
-        <g id="cl-cheer-sparkles" opacity="0">
-          <rect x="-15" y="-23" width="2" height="2" fill="#e6c254" />
-          <rect x="13" y="-24" width="2" height="2" fill="#e6c254" />
-          <rect x="0" y="-25" width="2" height="2" fill="#eeede8" />
-          <rect x="-19" y="-17" width="1.5" height="1.5" fill="#e6c254" />
-          <rect x="17" y="-18" width="1.5" height="1.5" fill="#e6c254" />
-        </g>
-
-        <!-- Main Clawd Body Group (breathes + reacts) -->
-        <g id="cl-body-wrap">
-          <!-- 4 Official Blocky Legs (y = -4..0) -->
-          <rect x="-9" y="-4" width="2" height="4" fill="#BE6848" />
-          <rect x="-5" y="-4" width="2" height="4" fill="#D77757" />
-          <rect x="1" y="-4" width="2" height="4" fill="#D77757" />
-          <rect x="6" y="-4" width="2" height="4" fill="#D77757" />
-
-          <!-- Official Left Arm (pivot at -9, -10) -->
-          <g id="cl-arm-l">
-            <rect x="-12" y="-12" width="3" height="4" fill="#BE6848" />
-          </g>
-
-          <!-- Official Right Arm (pivot at 8, -10) -->
-          <g id="cl-arm-r">
-            <rect x="7" y="-12" width="1" height="4" fill="#BE6848" />
-            <rect x="8" y="-12" width="3" height="4" fill="#D77757" />
-          </g>
-
-          <!-- Official Blocky Torso (x = -9..8, y = -16..-4) -->
-          <rect x="-9" y="-16" width="3" height="12" fill="#BE6848" />
-          <rect x="-6" y="-16" width="14" height="12" fill="#D77757" />
-
-          <!-- Official Single Blocky Black Eyes (2x2 each) -->
-          <g id="cl-eyes">
-            <rect id="cl-eye-l" x="-4" y="-14" width="2" height="2" fill="#000000" />
-            <rect id="cl-eye-r" x="5" y="-14" width="2" height="2" fill="#000000" />
-          </g>
-        </g>
-
-        <!-- PROP 1 (Screen 0): Coffee Mug + Animated Steam Wisps -->
-        <g id="cl-prop-coffee" opacity="1">
-          <!-- Steam wisps -->
-          <g id="cl-steam">
-            <rect id="cl-steam-1" x="11" y="-21" width="1" height="2" fill="#eeede8" opacity="0.7" />
-            <rect id="cl-steam-2" x="13" y="-23" width="1" height="3" fill="#e6c254" opacity="0.75" />
-            <rect id="cl-steam-3" x="15" y="-20" width="1" height="2" fill="#eeede8" opacity="0.6" />
-          </g>
-          <!-- Mug body -->
-          <rect x="10" y="-17" width="6" height="6" fill="#f5efe4" />
-          <rect x="10" y="-17" width="6" height="1" fill="#4a2c18" />
-          <rect x="10" y="-14" width="6" height="1.5" fill="#D77757" />
-          <!-- Mug handle -->
-          <rect x="16" y="-16" width="2" height="1" fill="#f5efe4" />
-          <rect x="17" y="-15" width="1" height="2" fill="#f5efe4" />
-          <rect x="16" y="-13" width="2" height="1" fill="#f5efe4" />
-        </g>
-
-        <!-- PROP 2 (Screen 1): Open Book / Syllabus -->
-        <g id="cl-prop-book" opacity="0">
-          <!-- Book outer cover -->
-          <rect x="-11" y="-9" width="21" height="8" fill="#2e3444" />
-          <!-- Left page -->
-          <rect x="-10" y="-10" width="9" height="8" fill="#f5efe4" />
-          <rect x="-8.5" y="-8" width="6" height="1" fill="#626a8a" />
-          <rect x="-8.5" y="-6" width="5" height="1" fill="#626a8a" />
-          <rect x="-8.5" y="-4" width="6" height="1" fill="#626a8a" />
-          <!-- Spine -->
-          <rect x="-1" y="-10" width="1" height="9" fill="#c9bfa9" />
-          <!-- Right page -->
-          <rect x="0" y="-10" width="9" height="8" fill="#eeede8" />
-          <rect x="1.5" y="-8" width="6" height="1" fill="#626a8a" />
-          <rect x="1.5" y="-6" width="5" height="1" fill="#D77757" />
-          <rect x="1.5" y="-4" width="6" height="1" fill="#626a8a" />
-          <!-- Mustard bookmark ribbon -->
-          <rect x="6" y="-11" width="1.5" height="4" fill="#e6c254" />
-        </g>
-
-        <!-- PROP 3 (Screens 2-3): Sleek Dark Laptop with Opening Lid & Glowing Code -->
-        <g id="cl-prop-laptop" opacity="0">
-          <!-- Screen lid (scales open from hinge at y=-5) -->
-          <g id="cl-laptop-lid">
-            <rect x="5" y="-15" width="14" height="10" fill="#2b2f3a" />
-            <rect x="6" y="-14" width="12" height="8" fill="#12151e" />
-            <!-- Glowing dashboard / code bars -->
-            <rect id="cl-code-1" x="7.5" y="-12.5" width="5" height="1" fill="#e6c254" />
-            <rect id="cl-code-2" x="7.5" y="-10.5" width="8" height="1" fill="#7ce8ac" />
-            <rect id="cl-code-3" x="7.5" y="-8.5" width="6.5" height="1" fill="#8790b0" />
-            <rect x="14" y="-12.5" width="2.5" height="1" fill="#D77757" />
-          </g>
-          <!-- Keyboard base -->
-          <rect x="3" y="-5" width="17" height="2" fill="#3a3f4d" />
-          <rect x="4" y="-4.5" width="12" height="0.8" fill="#8790b0" opacity="0.55" />
-          <!-- Subtle screen glow -->
-          <rect x="6" y="-5" width="12" height="1" fill="#e6c254" opacity="0.35" />
-        </g>
-      </svg>
-      <div class="clawd-pose-tag" id="clawd-pose-tag">MORNING BRIEF</div>
+      <div class="clawd-stage" id="clawd-stage">
+        <!-- Jeffrey's exact official Clawd SVGs (Claude mod bundle), injected inline so their built-in animations run -->
+        <div class="clawd-clip" data-clip="coffee" data-src="assets/official/clawd-coffee-sip.svg"></div>
+        <div class="clawd-clip" data-clip="turn" data-src="assets/official/clawd-turn.svg"></div>
+        <div class="clawd-clip" data-clip="reading" data-src="assets/official/clawd-nerd-reading.svg"></div>
+        <div class="clawd-clip" data-clip="coding" data-src="assets/official/clawd-coding.svg"></div>
+        <div class="clawd-clip" data-clip="happy" data-src="assets/official/clawd-tree-happy.svg"></div>
+      </div>
+      <div class="clawd-pose-tag" id="clawd-pose-tag">MORNING COFFEE</div>
     </div>
   </div>
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Student AI Second Brain v2 — Unified SVG Clawd Prop Choreography Engine
+   Student AI Second Brain v3 — Jeffrey's official Clawd SVG choreography
    - Lenis 1.1.13 smooth scroll (manual raf)
    - WebGL GLSL liquid-wipe hero shader (SECOND BRAIN <-> AUTOPILOT)
    - ONE unified inline SVG Clawd rig (coffee -> book -> laptop -> cheer)
@@ -367,22 +367,26 @@
   // ==================== 7. UNIFIED SVG CLAWD RIG CHOREOGRAPHY ====================
   const clawdRig = document.getElementById('clawd-rig');
   const clawdPoseTag = document.getElementById('clawd-pose-tag');
-  const clBodyWrap = document.getElementById('cl-body-wrap');
-  const clArmL = document.getElementById('cl-arm-l');
-  const clArmR = document.getElementById('cl-arm-r');
-  const clEyes = document.getElementById('cl-eyes');
-  const clEyeL = document.getElementById('cl-eye-l');
-  const clEyeR = document.getElementById('cl-eye-r');
-  const clCoffee = document.getElementById('cl-prop-coffee');
-  const clSteam1 = document.getElementById('cl-steam-1');
-  const clSteam2 = document.getElementById('cl-steam-2');
-  const clSteam3 = document.getElementById('cl-steam-3');
-  const clBook = document.getElementById('cl-prop-book');
-  const clLaptop = document.getElementById('cl-prop-laptop');
-  const clLaptopLid = document.getElementById('cl-laptop-lid');
-  const clCode1 = document.getElementById('cl-code-1');
-  const clCode2 = document.getElementById('cl-code-2');
-  const clSparkles = document.getElementById('cl-cheer-sparkles');
+  const clawdStage = document.getElementById('clawd-stage');
+  const clawdClips = {};
+  Array.from(document.querySelectorAll('.clawd-clip')).forEach((el) => { clawdClips[el.dataset.clip] = el; });
+
+  // Inject Jeffrey's exact official Clawd SVGs inline (keeps their built-in CSS frame animations running natively).
+  const officialReady = Promise.all(Object.keys(clawdClips).map((k) =>
+    fetch(clawdClips[k].dataset.src)
+      .then((r) => r.text())
+      .then((txt) => {
+        const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+        const svg = doc.documentElement;
+        if (!svg || svg.nodeName.toLowerCase() !== 'svg') return;
+        svg.removeAttribute('width');
+        svg.removeAttribute('height');
+        svg.setAttribute('aria-hidden', 'true');
+        clawdClips[k].appendChild(document.importNode(svg, true));
+      })
+      .catch(() => {})
+  ));
+  window.__officialClawdReady = officialReady;
 
   const landingSlot = document.getElementById('clawd-landing-slot');
   const parallaxItems = Array.from(document.querySelectorAll('[data-parallax="1.5"]'));
@@ -405,114 +409,80 @@
 
   const TAGS = ['MORNING COFFEE', 'READING SYLLABUS', 'RUNNING WORKFLOWS', 'SYNCING NOTION', 'SQUAD READY'];
 
-  function updateClawdProps(sc, now) {
-    // Smooth continuous prop weights across sc (0..5)
-    const coffeeAmt = 1 - smoothstep(0.35, 0.85, sc);
-    const bookAmt = smoothstep(0.40, 0.88, sc) * (1 - smoothstep(1.35, 1.85, sc));
-    const laptopAmt = smoothstep(1.40, 1.88, sc) * (1 - smoothstep(3.35, 3.85, sc));
-    const cheerAmt = smoothstep(3.45, 3.92, sc);
+  function easeOutBack(t) {
+    const c1 = 1.35, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
 
-    // Label tag
+  // Official clip windows on scroll progress sc (0..5):
+  // coffee 0 -> (turn) -> reading 1 -> (turn) -> coding 2..3 -> (turn) -> happy 4..5
+  const CLIP_WINDOWS = {
+    coffee:  { in: null,         out: [0.36, 0.54] },
+    reading: { in: [0.70, 0.90], out: [1.36, 1.54] },
+    coding:  { in: [1.70, 1.90], out: [3.36, 3.54] },
+    happy:   { in: [3.70, 3.94], out: null }
+  };
+  const TURN_WINDOWS = [[0.48, 0.76], [1.48, 1.76], [3.48, 3.76]];
+
+  function clipAmount(w, sc) {
+    const enter = w.in ? smoothstep(w.in[0], w.in[1], sc) : 1;
+    const leave = w.out ? smoothstep(w.out[0], w.out[1], sc) : 0;
+    return { enter, leave };
+  }
+
+  function setClip(el, opacity, tx, ty, scale, rot) {
+    if (!el) return;
+    el.style.opacity = opacity.toFixed(3);
+    el.style.visibility = opacity < 0.01 ? 'hidden' : 'visible';
+    el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px, 0) scale(' + scale.toFixed(3) + ') rotate(' + rot.toFixed(2) + 'deg)';
+  }
+
+  function updateClawdProps(sc, now) {
+    const cheerAmt = smoothstep(3.70, 3.94, sc);
     if (clawdPoseTag) {
       const tagIdx = sc < 0.55 ? 0 : sc < 1.55 ? 1 : sc < 2.55 ? 2 : sc < 3.55 ? 3 : 4;
       clawdPoseTag.textContent = TAGS[tagIdx];
       clawdPoseTag.style.opacity = String(clamp(1 - cheerAmt * 1.8, 0, 1));
     }
 
-    // Idle breathing + toggle hop reaction
-    const breath = prefersReducedMotion ? 0 : Math.sin(now * 0.0032) * 0.018;
+    // Reactive hop when the Notion toggle is clicked + gentle idle breathing on the whole official sprite
     const reactElapsed = now - clawdReactStart;
-    const reactHop = (reactElapsed >= 0 && reactElapsed < 420)
-      ? Math.sin((reactElapsed / 420) * Math.PI) * -3.2
-      : 0;
-    const bookBob = (!prefersReducedMotion && bookAmt > 0.05) ? Math.sin(now * 0.004) * 0.45 * bookAmt : 0;
+    const hopP = (reactElapsed >= 0 && reactElapsed < 520) ? reactElapsed / 520 : -1;
+    const hopY = hopP >= 0 ? -Math.sin(hopP * Math.PI) * 22 : 0;
+    const hopSquash = hopP >= 0 ? Math.sin(hopP * Math.PI * 2) * 0.05 : 0;
+    const breath = prefersReducedMotion ? 0 : Math.sin(now * 0.0032) * 0.012;
 
-    if (clBodyWrap) {
-      clBodyWrap.setAttribute(
-        'transform',
-        'translate(0, ' + (reactHop + bookBob).toFixed(2) + ') scale(1, ' + (1 + breath).toFixed(3) + ')'
+    Object.keys(CLIP_WINDOWS).forEach((k) => {
+      const { enter, leave } = clipAmount(CLIP_WINDOWS[k], sc);
+      const opacity = enter * (1 - leave);
+      const rise = (1 - easeOutBack(enter)) * 46;     // springs up into place
+      const sink = leave * 40;                          // stows downward
+      const scale = (0.72 + 0.28 * enter) * (1 - 0.22 * leave) * (1 + breath) ;
+      const rot = (1 - enter) * -10 + leave * 10;
+      const isCoding = k === 'coding';
+      setClip(
+        clawdClips[k],
+        opacity,
+        0,
+        rise + sink + (isCoding ? hopY : hopY * 0.35),
+        scale * (1 - (isCoding ? hopSquash : 0)),
+        rot
       );
-    }
+    });
 
-    // Eyes: natural blink + mouse gaze + book reading scan
-    const blinkCycle = now % 3500;
-    const blinkScale = (!prefersReducedMotion && blinkCycle > 3360) ? 0.15 : 1.0;
-    const scanX = (!prefersReducedMotion && bookAmt > 0.1) ? Math.sin(now * 0.0045) * 1.1 * bookAmt : 0;
-    const gazeX = clamp(mouseNX * 0.7 + scanX, -1.2, 1.2);
-    const gazeY = clamp(mouseNY * 0.45 + bookAmt * 0.7 + laptopAmt * 0.4, -0.7, 1.1);
-    if (clEyes) clEyes.setAttribute('transform', 'translate(' + gazeX.toFixed(2) + ', ' + gazeY.toFixed(2) + ')');
-    if (clEyeL) clEyeL.setAttribute('transform', 'translate(0, ' + (-13 * (1 - blinkScale)).toFixed(2) + ') scale(1, ' + blinkScale.toFixed(2) + ')');
-    if (clEyeR) clEyeR.setAttribute('transform', 'translate(0, ' + (-13 * (1 - blinkScale)).toFixed(2) + ') scale(1, ' + blinkScale.toFixed(2) + ')');
-
-    // Arms: blended continuously across coffee wave -> book hold -> laptop typing -> cheer up!
-    const waveAngle = (!prefersReducedMotion) ? Math.sin(now * 0.0065) * 26 : 0;
-    const typeL = (!prefersReducedMotion) ? Math.sin(now * 0.022) * 14 : 0;
-    const typeR = (!prefersReducedMotion) ? Math.cos(now * 0.022) * 14 : 0;
-    const cheerWave = (!prefersReducedMotion) ? Math.sin(now * 0.007) * 8 : 0;
-
-    const armLRot =
-      coffeeAmt * (34 + waveAngle) +
-      bookAmt * (-22) +
-      laptopAmt * (-14 + typeL) +
-      cheerAmt * (58 + cheerWave);
-
-    const armRRot =
-      coffeeAmt * (-28) +
-      bookAmt * (22) +
-      laptopAmt * (12 + typeR) +
-      cheerAmt * (-58 - cheerWave);
-
-    const cheerLift = (-3.2 * cheerAmt).toFixed(2);
-    if (clArmL) clArmL.setAttribute('transform', 'translate(0, ' + cheerLift + ') rotate(' + armLRot.toFixed(1) + ' -9 -10)');
-    if (clArmR) clArmR.setAttribute('transform', 'translate(0, ' + cheerLift + ') rotate(' + armRRot.toFixed(1) + ' 8 -10)');
-
-    // PROP 1: Coffee Mug + Steam (Screen 0 -> stows down smoothly)
-    if (clCoffee) {
-      const cy = (1 - coffeeAmt) * 11;
-      const cs = 0.55 + coffeeAmt * 0.45;
-      const cr = (1 - coffeeAmt) * 22;
-      clCoffee.setAttribute('opacity', coffeeAmt.toFixed(3));
-      clCoffee.setAttribute('transform', 'translate(0, ' + cy.toFixed(2) + ') rotate(' + cr.toFixed(1) + ' 12 -14) scale(' + cs.toFixed(3) + ')');
-      if (!prefersReducedMotion && coffeeAmt > 0.05) {
-        const s1 = (now * 0.004) % 3;
-        const s2 = ((now * 0.004) + 1.2) % 3;
-        const s3 = ((now * 0.004) + 2.1) % 3;
-        if (clSteam1) clSteam1.setAttribute('transform', 'translate(' + (Math.sin(now * 0.005) * 0.6).toFixed(2) + ', ' + (-s1).toFixed(2) + ')');
-        if (clSteam2) clSteam2.setAttribute('transform', 'translate(' + (Math.cos(now * 0.0045) * 0.6).toFixed(2) + ', ' + (-s2).toFixed(2) + ')');
-        if (clSteam3) clSteam3.setAttribute('transform', 'translate(' + (Math.sin(now * 0.006) * 0.5).toFixed(2) + ', ' + (-s3).toFixed(2) + ')');
+    // Official turn SVG bridges each change: pops in mid-transition, spins slightly, pops out
+    let turnAmt = 0, turnDir = 1;
+    TURN_WINDOWS.forEach(([a, b], i) => {
+      if (sc > a && sc < b) {
+        const t = (sc - a) / (b - a);
+        turnAmt = Math.sin(t * Math.PI);
+        turnDir = i % 2 === 0 ? 1 : -1;
+        turnAmt = Math.max(turnAmt, 0) * (0.5 + 0.5 * Math.sin(t * Math.PI));
+        clawdClips.turn && (clawdClips.turn.dataset.t = t.toFixed(3));
       }
-    }
-
-    // PROP 2: Open Book / Syllabus (Screen 1 -> pulls up & opens smoothly)
-    if (clBook) {
-      const by = (1 - bookAmt) * 12;
-      const bScaleY = 0.25 + bookAmt * 0.75;
-      const bScaleX = 0.65 + bookAmt * 0.35;
-      clBook.setAttribute('opacity', bookAmt.toFixed(3));
-      clBook.setAttribute('transform', 'translate(0, ' + by.toFixed(2) + ') scale(' + bScaleX.toFixed(3) + ', ' + bScaleY.toFixed(3) + ')');
-    }
-
-    // PROP 3: Sleek Dark Laptop (Screens 2-3 -> pulls out & lid opens smoothly)
-    if (clLaptop) {
-      const ly = (1 - laptopAmt) * 12;
-      const ls = 0.5 + laptopAmt * 0.5;
-      clLaptop.setAttribute('opacity', laptopAmt.toFixed(3));
-      clLaptop.setAttribute('transform', 'translate(0, ' + ly.toFixed(2) + ') scale(' + ls.toFixed(3) + ')');
-      if (clLaptopLid) {
-        const lidOpen = 0.15 + laptopAmt * 0.85;
-        clLaptopLid.setAttribute('transform', 'translate(0, ' + (-5 * (1 - lidOpen)).toFixed(2) + ') scale(1, ' + lidOpen.toFixed(3) + ')');
-      }
-      if (!prefersReducedMotion && laptopAmt > 0.2) {
-        if (clCode1) clCode1.setAttribute('width', (4.5 + Math.sin(now * 0.012) * 1.4).toFixed(2));
-        if (clCode2) clCode2.setAttribute('width', (6.8 + Math.cos(now * 0.015) * 1.6).toFixed(2));
-      }
-    }
-
-    // Cheer sparkles (Screen 4)
-    if (clSparkles) {
-      const spPulse = prefersReducedMotion ? 1 : 0.65 + Math.sin(now * 0.008) * 0.35;
-      clSparkles.setAttribute('opacity', (cheerAmt * spPulse).toFixed(3));
-    }
+    });
+    const tt = clawdClips.turn ? Number(clawdClips.turn.dataset.t || 0.5) : 0.5;
+    setClip(clawdClips.turn, turnAmt, 0, (1 - turnAmt) * 18, 0.8 + 0.2 * turnAmt, turnDir * (tt - 0.5) * 24);
   }
 
   function updateScene(now) {
