@@ -129,6 +129,26 @@
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
+
+  // ==================== Exam Prep quiz card ====================
+  const quiz = [
+    ['What is the worst-case time complexity of binary heap insert?', 'O(log n) — the new element bubbles up at most the height of the heap.'],
+    ['Which traversal of a BST visits keys in sorted order?', 'In-order traversal: left subtree, node, right subtree.'],
+    ['Why is a hash table lookup O(1) on average?', 'The hash function maps a key straight to its bucket, so no search through other keys is needed.'],
+  ];
+  let qi = 0;
+  const qEl = document.getElementById('qz-q'), aWrap = document.getElementById('qz-a'), aText = document.getElementById('qz-a-text');
+  const revealBtn = document.getElementById('qz-reveal'), nextBtn = document.getElementById('qz-next'), countEl = document.getElementById('qz-count');
+  function renderQ() {
+    if (!qEl) return;
+    qEl.textContent = quiz[qi][0];
+    aText.textContent = quiz[qi][1];
+    countEl.textContent = (qi + 1) + ' / ' + quiz.length;
+    aWrap.hidden = true; revealBtn.hidden = false; nextBtn.hidden = true;
+  }
+  if (revealBtn) revealBtn.addEventListener('click', () => { aWrap.hidden = false; revealBtn.hidden = true; nextBtn.hidden = false; });
+  if (nextBtn) nextBtn.addEventListener('click', () => { qi = (qi + 1) % quiz.length; renderQ(); });
+
   // ==================== 3D app orbit (side-view ellipse) ====================
   const orbitScene = document.getElementById('orbit-scene');
   const orbs = Array.from(document.querySelectorAll('.orb'));
