@@ -598,3 +598,49 @@
 
               <div class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false">
+                  <span>One-time payment or subscription?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-a" hidden>
+                  <p>$29 one-time. No subscription, ever. Lifetime updates included (requires your own paid AI plan).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>Works with Claude, Grok Bot, and ChatGPT.</span>
+          <span class="footer-sep">·</span>
+          <span>Independent product — not affiliated with Anthropic, xAI, or OpenAI.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal #checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="modal-close" id="checkout-close" type="button" aria-label="Close checkout">&times;</button>
+      <div class="modal-kicker">STUDENT AI SECOND BRAIN</div>
+      <h2 class="modal-title" id="checkout-title">$29 ONE-TIME. NO SUBSCRIPTION.</h2>
+      <p class="modal-copy">
+        Includes Notion Second Brain OS, AI Operating Manual &amp; Prompts, 10-Min App Connection Guide, and Lifetime Updates.
+      </p>
+      <ul class="modal-list">
+        <li>AI that runs your life, not your homework.</li>
+        <li>Writes every draft. You always hit send.</li>
+        <li>Requires a paid AI plan (Claude, Grok Bot, or ChatGPT).</li>
+      </ul>
+      <div class="modal-actions">
+        <a href="#checkout" class="cta-pill solid-cta modal-buy" id="checkout-confirm">CHECKOUT — $29</a>
+        <span class="modal-note">Checkout link plugs in here before launch.</span>
+      </div>
+      <div class="modal-foot">Works with Claude, Grok Bot, and ChatGPT. Independent product — not affiliated with Anthropic, xAI, or OpenAI.</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

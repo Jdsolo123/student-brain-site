@@ -597,3 +597,34 @@
         rot = rot * (1 - dropT);
         idleBob = idleBob * (1 - dropT * 0.45);
       }
+
+      const wipeX = sc < 0.5 ? clawdWipeOffsetX : 0;
+      clawdRig.style.left = cx.toFixed(1) + 'px';
+      clawdRig.style.top = cy.toFixed(1) + 'px';
+      clawdRig.style.transform =
+        'translate(-50%, -50%) translate3d(' + wipeX.toFixed(1) + 'px, ' + idleBob.toFixed(1) + 'px, 0) scale(' + scale.toFixed(3) + ') rotate(' + rot.toFixed(2) + 'deg)';
+    }
+
+    updateGrokIdle(now);
+  }
+
+  // ==================== 8. BOOT & MAIN RAF LOOP ====================
+  initWebGL();
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(rebuildHeroTextures, 90);
+  });
+
+  function raf(now) {
+    if (lenis) lenis.raf(now);
+    updateScene(now);
+    requestAnimationFrame(raf);
+  }
+
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(() => {
+    rebuildHeroTextures();
+    requestAnimationFrame(raf);
+  });
+})();
