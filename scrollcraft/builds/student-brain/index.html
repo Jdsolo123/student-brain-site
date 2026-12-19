@@ -1,0 +1,476 @@
+<!doctype html>
+<!--
+  Student AI Second Brain: worldflight build (placeholder footage).
+
+  ASSET MAPPING: see BUILD-NOTES.md. The page reads fixed file names; a real leg
+  drops in by being encoded (scroll-craft encode.sh) to the same name, with its
+  posters pulled from the ENCODED mp4s. No markup change.
+
+  Leg 3 extras live in site.js, one constant each:
+    SCREEN                  corners of the projection screen on the still (S2a, 2720 x 1530)
+    DUET_LECTURE_SRC        the lecture Duet sprite (notes-look.svg, fallback working-typing.svg)
+    DUET                    where Duet stands on the empty desk, on the still
+    CAM                     the placeholder camera, shared with assets/placeholder/make.sh
+
+  Pace: every 8s leg weighs 1.68vh (0.21vh per second of film). Copy windows are
+  written per leg (data-at="leg from to"); site.js turns them into
+  data-sc-window against the live weights before the engine mounts.
+-->
+<html lang="en" data-type="t2" data-sc-lerp="0.12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student AI Second Brain · AI that runs your life, not your homework</title>
+<meta name="description" content="A Notion second brain for students. It reads Canvas, your inbox and your calendar, drafts the follow-ups, and waits for your OK. $29 one-time.">
+<meta name="theme-color" content="#241409">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23241409'/><rect x='9' y='9' width='14' height='14' rx='7' fill='%232B4BDB'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#finale-price" data-jump="finale">Skip to pricing</a>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<!-- ============================================================ chrome ==== -->
+<header class="bar">
+  <a class="bar__mark" href="#top" data-jump="0"><span class="bar__mark-long">Student AI </span>Second Brain</a>
+
+  <!-- The day map. sc:waypoint sets aria-current, --sc-segp moves the marker. No counters. -->
+  <nav class="rail" aria-label="Jump through the day">
+    <ol class="rail__list">
+      <li><button class="rail__stop" type="button" data-leg="0"><span class="rail__time">2:00 AM</span><span class="vh">, dorm</span></button></li>
+      <li><button class="rail__stop" type="button" data-leg="2"><span class="rail__time">7:30 AM</span><span class="vh">, Daily Brief</span></button></li>
+      <li><button class="rail__stop" type="button" data-leg="3"><span class="rail__time">9:00 AM</span><span class="vh">, lecture hall</span></button></li>
+      <li><button class="rail__stop" type="button" data-leg="4"><span class="rail__time">11:00 AM</span><span class="vh">, coffee shop</span></button></li>
+      <li><button class="rail__stop" type="button" data-leg="5"><span class="rail__time">1:00 PM</span><span class="vh">, library</span></button></li>
+      <li><button class="rail__stop" type="button" data-leg="6"><span class="rail__time">3:00 PM</span><span class="vh">, career fair</span></button></li>
+      <li><button class="rail__stop" type="button" data-leg="7"><span class="rail__time">5:00 PM</span><span class="vh">, gym</span></button></li>
+      <li><button class="rail__stop" type="button" data-leg="8"><span class="rail__time">7:30 PM</span><span class="vh">, dinner</span></button></li>
+      <li><button class="rail__stop" type="button" data-leg="9"><span class="rail__time">Night</span><span class="vh">, rooftop and pricing</span></button></li>
+    </ol>
+    <span class="rail__line" aria-hidden="true"><span class="rail__you"></span></span>
+  </nav>
+
+  <div class="bar__end">
+    <button class="bar__faq" type="button" data-faq>FAQ</button>
+    <span class="bar__price">$29 one-time. No subscription.</span>
+    <div class="bar__buy">
+      <a class="btn btn--accent bar__cta" href="#finale-price" data-jump="finale">Get your Second Brain</a>
+      <span class="bar__fine">Requires a paid AI plan.</span>
+    </div>
+  </div>
+</header>
+
+<!-- The pocket: the signature move. The 2 AM pings drop in here, ride along,
+     and leave one by one in the room that handles them. site.js owns it. -->
+<div class="pocket" data-pocket>
+  <button class="pocket__btn" type="button" aria-expanded="false" aria-controls="pocket-list">
+    <svg class="pocket__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v6.2a8 8 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 10.5 12 13l3.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="pocket__count" data-pocket-count>0</span>
+    <span class="pocket__word" data-pocket-word>in your pocket</span>
+  </button>
+  <div class="pocket__list" id="pocket-list" hidden>
+    <p class="pocket__title">From 2:00 AM</p>
+    <ol data-pocket-items></ol>
+  </div>
+  <p class="vh" aria-live="polite" data-pocket-live></p>
+</div>
+
+<!-- The 2 AM storm. Generic sample pings only. data-goes = the leg that handles
+     it. Mirrored for assistive tech by the pocket list. -->
+<div class="storm" aria-hidden="true" data-storm>
+  <div class="ping" data-goes="2"><span class="ping__in"><span class="ping__src">Email</span><span class="ping__msg">Housing: room inspection Thursday</span></span></div>
+  <div class="ping" data-goes="2"><span class="ping__in"><span class="ping__src">Email</span><span class="ping__msg">Club dues are due Friday</span></span></div>
+  <div class="ping" data-goes="3"><span class="ping__in"><span class="ping__src">Canvas</span><span class="ping__msg">New syllabus posted: Organic Chemistry I</span></span></div>
+  <div class="ping" data-goes="3"><span class="ping__in"><span class="ping__src">Canvas</span><span class="ping__msg">Problem Set 3 due Friday</span></span></div>
+  <div class="ping" data-goes="3"><span class="ping__in"><span class="ping__src">Canvas</span><span class="ping__msg">Midterm date announced</span></span></div>
+  <div class="ping" data-goes="3"><span class="ping__in"><span class="ping__src">Canvas</span><span class="ping__msg">Lab report rubric updated</span></span></div>
+  <div class="ping" data-goes="4"><span class="ping__in"><span class="ping__src">Alumni network</span><span class="ping__msg">An alum in product accepted your request</span></span></div>
+  <div class="ping" data-goes="4"><span class="ping__in"><span class="ping__src">Reminder</span><span class="ping__msg">Reach out to one alum this week</span></span></div>
+  <div class="ping" data-goes="5"><span class="ping__in"><span class="ping__src">Email</span><span class="ping__msg">Recruiter: next steps on your application</span></span></div>
+  <div class="ping" data-goes="5"><span class="ping__in"><span class="ping__src">Job board</span><span class="ping__msg">New internship matches your search</span></span></div>
+  <div class="ping" data-goes="6"><span class="ping__in"><span class="ping__src">Calendar</span><span class="ping__msg">Career fair tomorrow, 3:00 PM</span></span></div>
+  <div class="ping" data-goes="7"><span class="ping__in"><span class="ping__src">Calendar</span><span class="ping__msg">Conflict: crew practice and study block</span></span></div>
+  <div class="ping" data-goes="8"><span class="ping__in"><span class="ping__src">Group chat</span><span class="ping__msg">Dinner at 7:30?</span></span></div>
+  <div class="ping" data-goes="8"><span class="ping__in"><span class="ping__src">Group chat</span><span class="ping__msg">Who's in?</span></span></div>
+</div>
+
+<!-- ======================================================= the flight ==== -->
+<main id="top" data-sc-mode="worldflight" data-sc-seam="0.16">
+
+  <div data-sc-world>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.3" data-sc-waypoint="2:00 AM">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p00-m.webp"><img class="sc-world__poster" src="assets/placeholder/p00.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg00.mp4" data-sc-src-mobile="assets/placeholder/leg00-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.1" data-sc-waypoint="Sunrise">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p01-m.webp"><img class="sc-world__poster" src="assets/placeholder/p01.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg01.mp4" data-sc-src-mobile="assets/placeholder/leg01-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.3" data-sc-waypoint="7:30 AM">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p02-m.webp"><img class="sc-world__poster" src="assets/placeholder/p02.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg02.mp4" data-sc-src-mobile="assets/placeholder/leg02-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="3.36" data-sc-linger="0.2" data-sc-waypoint="9:00 AM" data-lecture>
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p03-m.webp"><img class="sc-world__poster" src="assets/placeholder/p03.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg03.mp4" data-sc-src-mobile="assets/placeholder/leg03-m.mp4" muted playsinline></video>
+      <!-- LECTURE SCREEN. The orgo slide is real DOM/SVG laid onto the blank
+           projection screen with a matrix3d (homography), never text in the
+           footage. Corners (SCREEN in site.js) were measured on S2a in
+           lab/lecture-preview. Real Veo footage needs a tracked screen. -->
+      <div class="screen" id="lecture-screen" data-screen role="img" aria-label="Lecture slide: SN2 substitution, one step with backside attack">
+        <svg class="screen__slide" viewBox="0 0 1600 900" aria-hidden="true">
+          <text class="s-kicker" x="110" y="140">Organic Chemistry I · Lecture 9</text>
+          <text class="s-title" x="110" y="250">SN2: one step, backside attack</text>
+          <g class="s-mech" transform="translate(110 360)">
+            <text class="s-atom" x="0" y="190">HO</text><text class="s-charge" x="128" y="150">&#8722;</text>
+            <path class="s-arrow" d="M150 150 C 230 40, 330 40, 395 150" />
+            <path class="s-head" d="M380 128 L 396 152 L 368 150" />
+            <text class="s-atom" x="410" y="190">C</text>
+            <path class="s-bond" d="M440 110 L 420 40" /><text class="s-sub" x="398" y="34">H</text>
+            <path class="s-bond" d="M470 205 L 520 250" /><text class="s-sub" x="520" y="296">H</text>
+            <path class="s-bond" d="M420 205 L 380 250" /><text class="s-sub" x="350" y="296">H</text>
+            <path class="s-bond" d="M478 172 L 600 172" />
+            <text class="s-atom" x="612" y="190">Br</text>
+            <path class="s-arrow" d="M540 160 C 570 100, 640 90, 690 130" />
+            <path class="s-head" d="M676 112 L 694 134 L 666 136" />
+            <path class="s-yield" d="M800 172 L 940 172" /><path class="s-head s-head--ink" d="M920 156 L 944 172 L 920 188" />
+            <text class="s-atom" x="990" y="190">HO</text><path class="s-bond" d="M1112 172 L 1160 172" /><text class="s-atom" x="1170" y="190">CH&#8323;</text>
+            <text class="s-atom" x="1105" y="300">+ Br</text><text class="s-charge" x="1290" y="262">&#8722;</text>
+          </g>
+          <text class="s-foot" x="110" y="820">Rate = k[substrate][nucleophile] · inversion at carbon</text>
+        </svg>
+      </div>
+    </div>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.3" data-sc-waypoint="11:00 AM">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p04-m.webp"><img class="sc-world__poster" src="assets/placeholder/p04.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg04.mp4" data-sc-src-mobile="assets/placeholder/leg04-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.3" data-sc-waypoint="1:00 PM">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p05-m.webp"><img class="sc-world__poster" src="assets/placeholder/p05.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg05.mp4" data-sc-src-mobile="assets/placeholder/leg05-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.3" data-sc-waypoint="3:00 PM">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p06-m.webp"><img class="sc-world__poster" src="assets/placeholder/p06.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg06.mp4" data-sc-src-mobile="assets/placeholder/leg06-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.3" data-sc-waypoint="5:00 PM">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p07-m.webp"><img class="sc-world__poster" src="assets/placeholder/p07.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg07.mp4" data-sc-src-mobile="assets/placeholder/leg07-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.3" data-sc-waypoint="7:30 PM">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p08-m.webp"><img class="sc-world__poster" src="assets/placeholder/p08.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg08.mp4" data-sc-src-mobile="assets/placeholder/leg08-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.68" data-sc-linger="0.35" data-sc-waypoint="Night">
+      <picture><source media="(max-width: 860px)" srcset="assets/placeholder/p09-m.webp"><img class="sc-world__poster" src="assets/placeholder/p09.webp" alt="" width="1920" height="1080" decoding="async"></picture>
+      <video data-sc-src="assets/placeholder/leg09.mp4" data-sc-src-mobile="assets/placeholder/leg09-m.mp4" muted playsinline></video>
+    </div>
+  </div>
+
+  <!-- Copy layer. Every [data-sc-copy] is windowed against the whole track.
+       data-at="leg from to" is local to a leg ("end" = end of track);
+       data-ramp sets both ramps as a fraction of the window. Text over film
+       gets a sibling scrim plate (data-plate-for), never a child, so the
+       contrast pass measures it. Cards and bubbles carry their own fill. -->
+  <div data-sc-world-copy>
+
+    <!-- scrim plates: opacity mirrored from their block by site.js -->
+    <div class="sc-world__scrim plate plate--bl" data-plate-for="hero"></div>
+    <div class="sc-world__scrim plate plate--c" data-plate-for="l1-line"></div>
+    <div class="sc-world__scrim plate plate--tl" data-plate-for="l2-line"></div>
+    <div class="sc-world__scrim plate plate--t" data-plate-for="l3-line"></div>
+    <div class="sc-world__scrim plate plate--tl" data-plate-for="l4-line"></div>
+    <div class="sc-world__scrim plate plate--tr" data-plate-for="l5-line"></div>
+    <div class="sc-world__scrim plate plate--tl" data-plate-for="l6-line"></div>
+    <div class="sc-world__scrim plate plate--tr" data-plate-for="l7-line"></div>
+    <div class="sc-world__scrim plate plate--tl" data-plate-for="l8-line"></div>
+
+    <!-- LEG 0 · 2:00 AM dorm · familiar dread. Hero = a position inside the world. -->
+    <section class="room" aria-label="2:00 AM, your dorm">
+      <div class="blk hero" id="hero" data-sc-copy data-sc-window="hero">
+        <h1 class="display display--hero"><span class="l">AI that runs your life,</span> <span class="l"><em>not your homework.</em></span></h1>
+        <p class="lede">Your AI handles school, internships and your social life. Nothing goes out without your OK.</p>
+        <div class="buy">
+          <a class="btn btn--accent btn--lg buy__cta" href="#finale-price" data-jump="finale">Get your Second Brain</a>
+          <p class="buy__price">$29 one-time. No subscription.</p>
+          <p class="buy__fine">Requires a paid AI plan.</p>
+        </div>
+      </div>
+
+      <div class="blk cast cast--l0" data-sc-copy data-at="0 0.2 1" data-at-m="0 0.5 1.2" data-ramp="0.12">
+        <button class="actor" type="button" data-who="grok" data-tag="Grok Bot" aria-label="Grok Bot"></button>
+        <button class="actor" type="button" data-who="duet-wave" data-tag="Claude Duet" aria-label="Claude Duet"></button>
+        <button class="actor" type="button" data-who="dot" data-tag="ChatGPT Dots" aria-label="ChatGPT Dots"></button>
+      </div>
+      <p class="blk bubble tag--l0" data-sc-copy data-at="0 0.26 1" data-at-m="0 0.56 1.2" data-ramp="0.12">They catch the 2 AM pings, so you can sleep.</p>
+    </section>
+
+    <!-- LEG 1 · push into the phone glow, out to sunrise · relief. Quiet on purpose. -->
+    <section class="room" aria-label="Sunrise">
+      <h2 class="blk line line--center display" id="l1-line" data-sc-copy data-at="1 0.08 0.92">Connects to Canvas, your inbox, your calendar.</h2>
+    </section>
+
+    <!-- LEG 2 · 7:30 AM dorm · calm. The silence before the peak: one card, no bubble. -->
+    <section class="room" aria-label="7:30 AM, Daily Brief">
+      <h2 class="blk line l2-line display" id="l2-line" data-sc-copy data-at="2 0.08 0.92">Your day, sorted before you're up.</h2>
+      <div class="blk l2-actor" data-sc-copy data-at="2 0.06 0.92">
+        <button class="actor" type="button" data-who="grok" aria-label="Grok Bot: more on the Daily Brief" aria-controls="card-brief" aria-expanded="false"></button>
+      </div>
+      <article class="blk card l2-card" id="card-brief" data-sc-copy data-at="2 0.1 0.92">
+        <p class="card__label">Daily Brief · 7:30 AM</p>
+        <h3 class="card__title">Good morning. Here's today.</h3>
+        <ol class="agenda" data-stagger="2 0.16 0.46">
+          <li><span class="agenda__t">9:00</span> Lecture</li>
+          <li><span class="agenda__t">11:00</span> Alumni coffee chat</li>
+          <li><span class="agenda__t">1:00</span> Library block</li>
+          <li><span class="agenda__t">3:00</span> Career fair</li>
+          <li><span class="agenda__t">5:00</span> Crew practice</li>
+          <li><span class="agenda__t">7:30</span> Dinner w/ friends</li>
+        </ol>
+        <p class="card__note">From your inbox: room inspection is Thursday, club dues are due Friday.</p>
+        <div class="card__more" hidden><p>Put together from your email and calendar overnight. Nothing was sent.</p></div>
+      </article>
+    </section>
+
+    <!-- LEG 3 · 9:00 lecture hall · astonishment. THE PEAK. Double leg.
+         3a: seated POV, Duet on the empty desk to your right, typing.
+         3b: the syllabus tears into deadline cards that fly onto the week.
+         Duet, its bubble and its notes card are pinned to the still by
+         site.js (DUET_LECTURE_ANCHOR through the camera), not by CSS. -->
+    <section class="room" aria-label="9:00 AM, lecture hall">
+      <div class="blk l3-actor" data-sc-copy data-at="3 0.03 0.96" data-ramp="0.08">
+        <div class="pin" data-pin="actor">
+          <button class="actor" type="button" data-who="duet-lecture" aria-label="Claude Duet: open today's lecture notes" aria-controls="card-notes" aria-expanded="false"></button>
+        </div>
+      </div>
+      <div class="blk l3-bubble" data-sc-copy data-at="3 0.06 0.48" data-ramp="0.14">
+        <div class="pin" data-pin="bubble"><p class="bubble" data-look>Already taking notes for you.</p></div>
+      </div>
+      <div class="blk l3-notes" data-sc-copy data-at="3 0.06 0.48" data-ramp="0.14">
+        <div class="pin" data-pin="notes">
+          <article class="card card--slim" id="card-notes">
+            <div class="card__more" hidden>
+              <p class="card__label">Notes · Organic Chemistry I · Today</p>
+              <ul class="ticks">
+                <li>SN2: one step, backside attack, inversion at carbon</li>
+                <li>SN1: the carbocation forms first, then the nucleophile adds</li>
+                <li>Two mechanisms to redraw before Friday</li>
+              </ul>
+              <p class="card__note">Saved to your Notion brain under Organic Chemistry I.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <h2 class="blk line l3-line display display--peak" id="l3-line" data-sc-copy data-at="3 0.5 0.96" data-ramp="0.12">The whole syllabus, on your calendar.</h2>
+      <article class="blk paper l3-syllabus" data-sc-copy data-at="3 0.48 0.96" data-ramp="0.12" data-syllabus>
+        <p class="paper__head">Organic Chemistry I · Syllabus</p>
+        <ol class="paper__rows">
+          <li data-chip="tue">Reading: Chapter 6 <span>Tue</span></li>
+          <li data-chip="wed">Lab report <span>Wed</span></li>
+          <li data-chip="thu">Quiz 2 <span>Thu</span></li>
+          <li data-chip="fri">Problem Set 3 <span>Fri</span></li>
+          <li data-chip="later">Midterm 1 <span>Week 7</span></li>
+        </ol>
+      </article>
+      <article class="blk card week l3-week" data-sc-copy data-at="3 0.5 0.96" data-ramp="0.12" data-week>
+        <p class="card__label">This week</p>
+        <div class="week__grid">
+          <div class="week__day" data-day="mon"><span class="week__d">Mon</span></div>
+          <div class="week__day" data-day="tue"><span class="week__d">Tue</span></div>
+          <div class="week__day" data-day="wed"><span class="week__d">Wed</span></div>
+          <div class="week__day" data-day="thu"><span class="week__d">Thu</span></div>
+          <div class="week__day" data-day="fri"><span class="week__d">Fri</span></div>
+          <div class="week__day week__day--later" data-day="later"><span class="week__d">Later</span></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- LEG 4 · 11:00 coffee shop · warmth -->
+    <section class="room" aria-label="11:00 AM, coffee shop">
+      <h2 class="blk line l4-line display" id="l4-line" data-sc-copy data-at="4 0.08 0.92">The coffee chat note you kept putting off.</h2>
+      <article class="blk card l4-card" id="card-coffee" data-sc-copy data-at="4 0.1 0.92">
+        <p class="card__label">Draft · Alumni coffee chat</p>
+        <dl class="mail">
+          <div><dt>To</dt><dd>Alum in product, same crew team</dd></div>
+          <div><dt>Subject</dt><dd>Quick coffee chat?</dd></div>
+        </dl>
+        <p class="card__body">Hi, I'm a sophomore on the crew team and saw you went from economics to product. Would you be open to a 20-minute coffee chat next week?</p>
+        <div class="card__more" hidden><p>Written in your recruiter voice, learned from the edits you made last time.</p></div>
+        <div class="card__actions">
+          <button class="btn btn--ghost" type="button">Edit</button>
+          <button class="btn btn--accent" type="button" data-send>Approve &amp; Send</button>
+        </div>
+        <p class="card__foot">Drafted by Felipe. Sent by you.</p>
+      </article>
+      <div class="blk l4-actor" data-sc-copy data-at="4 0.06 0.92">
+        <button class="actor" type="button" data-who="felipe" aria-label="Felipe Dots: more on this draft" aria-controls="card-coffee" aria-expanded="false"></button>
+      </div>
+    </section>
+
+    <!-- LEG 5 · 1:00 PM library · control. Duet's walk-up nudge (seasoning). -->
+    <section class="room" aria-label="1:00 PM, library">
+      <h2 class="blk line line--trail l5-line display" id="l5-line" data-sc-copy data-at="5 0.08 0.92">Applications tracked. Follow-ups drafted.</h2>
+      <div class="blk l5-actor" data-sc-copy data-at="5 0.06 0.92">
+        <button class="actor" type="button" data-who="alfred" aria-label="Alfred Dots: more on your applications" aria-controls="card-tracker" aria-expanded="false"></button>
+      </div>
+      <article class="blk card l5-card" id="card-tracker" data-sc-copy data-at="5 0.1 0.92">
+        <p class="card__label">Application tracker</p>
+        <ul class="tracker">
+          <li><span class="tracker__role">Product analyst intern</span><span class="tracker__state">Applied · follow-up drafted</span></li>
+          <li><span class="tracker__role">Data science intern</span><span class="tracker__state">Form filled · review before you submit</span></li>
+          <li><span class="tracker__role">Consulting summer analyst</span><span class="tracker__state">Due Sunday</span></li>
+        </ul>
+        <div class="draft">
+          <p class="draft__label">Recruiter follow-up · Draft</p>
+          <p class="card__body">Thanks again for the call on Tuesday. I'm still very interested in the product analyst role and happy to send anything else you need.</p>
+          <div class="card__actions"><button class="btn btn--accent" type="button" data-send>Approve &amp; Send</button></div>
+        </div>
+        <div class="card__more" hidden><p>Your master resume and profile come from one 20-minute interview. Every application form starts from them.</p></div>
+      </article>
+      <div class="blk l5-duet" data-sc-copy data-at="5 0.28 0.96" data-ramp="0.1">
+        <div class="walk" data-walk="5 0.28 0.46">
+          <button class="actor" type="button" data-who="duet-coffee" aria-label="Claude Duet"></button>
+        </div>
+      </div>
+      <div class="blk bubble bubble--nudge l5-bubble" data-sc-copy data-at="5 0.32 0.96" data-ramp="0.1" data-nudge>
+        <p data-nudge-text>Your final essay is due Friday. Want to brainstorm?</p>
+        <div class="bubble__actions">
+          <button class="btn btn--ink" type="button" data-nudge-yes>Let's brainstorm</button>
+          <button class="btn btn--quiet" type="button" data-nudge-no>Later</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEG 6 · 3:00 PM career fair · readiness -->
+    <section class="room" aria-label="3:00 PM, career fair">
+      <h2 class="blk line l6-line display" id="l6-line" data-sc-copy data-at="6 0.08 0.92">Walk up to the booth ready.</h2>
+      <article class="blk card l6-card" id="card-prep" data-sc-copy data-at="6 0.1 0.92">
+        <p class="card__label">Interview prep · Career fair</p>
+        <h3 class="card__title">Questions they will likely ask</h3>
+        <ol class="qs" data-stagger="6 0.18 0.44">
+          <li>Tell me about a project you led.</li>
+          <li>Why this team?</li>
+          <li>A time data changed your mind.</li>
+        </ol>
+        <p class="card__note">Your 30-second intro, drafted from your resume.</p>
+        <div class="card__more" hidden><p>Pulled from your master resume and the role you applied for.</p></div>
+      </article>
+      <div class="blk l6-actor" data-sc-copy data-at="6 0.06 0.92">
+        <button class="actor" type="button" data-who="grok" aria-label="Grok Bot: more on interview prep" aria-controls="card-prep" aria-expanded="false"></button>
+      </div>
+    </section>
+
+    <!-- LEG 7 · 5:00 PM college weight gym · release -->
+    <section class="room" aria-label="5:00 PM, gym">
+      <h2 class="blk line line--trail l7-line display" id="l7-line" data-sc-copy data-at="7 0.08 0.92">Practice stays. The study block moves.</h2>
+      <div class="blk l7-actor" data-sc-copy data-at="7 0.06 0.92">
+        <button class="actor" type="button" data-who="dot" aria-label="ChatGPT Dots: more on today's calendar" aria-controls="card-cal" aria-expanded="false"></button>
+      </div>
+      <article class="blk card l7-card" id="card-cal" data-sc-copy data-at="7 0.1 0.92">
+        <p class="card__label">Calendar · Today</p>
+        <div class="day" data-move="7 0.3 0.6">
+          <div class="day__row"><span class="day__t">5:00 PM</span><span class="slot slot--locked">Crew practice <em>Protected</em></span></div>
+          <div class="day__row"><span class="day__t">7:30 PM</span><span class="slot">Dinner w/ friends</span></div>
+          <div class="day__row day__row--to"><span class="day__t">9:00 PM</span><span class="slot slot--ghost" data-move-to></span></div>
+          <span class="slot slot--moving" data-move-chip>Study block</span>
+        </div>
+        <p class="card__foot">Moved, not deleted. <button class="link" type="button" data-undo>Undo</button></p>
+        <div class="card__more" hidden><p>Practice, meals and sleep go on the calendar first. Study time fits around them.</p></div>
+      </article>
+    </section>
+
+    <!-- LEG 8 · 7:30 PM college bar dinner with friends · belonging. The pocket hits zero here. -->
+    <section class="room" aria-label="7:30 PM, dinner">
+      <h2 class="blk line l8-line display" id="l8-line" data-sc-copy data-at="8 0.08 0.92">Dinner w/ friends. Nothing left to chase.</h2>
+      <div class="blk l8-actor" data-sc-copy data-at="8 0.06 0.92">
+        <button class="actor" type="button" data-who="duet-cheer" aria-label="Claude Duet: more on this reply" aria-controls="card-chat" aria-expanded="false"></button>
+      </div>
+      <article class="blk card l8-card" id="card-chat" data-sc-copy data-at="8 0.1 0.92">
+        <p class="card__label">Group chat · Draft reply</p>
+        <ul class="chat">
+          <li class="chat__in">Dinner at 7:30?</li>
+          <li class="chat__in">Who's in?</li>
+          <li class="chat__out">In. See you at 7:30.</li>
+        </ul>
+        <div class="card__actions"><button class="btn btn--accent" type="button" data-send>Approve &amp; Send</button></div>
+        <div class="card__more" hidden><p>Even the small replies wait for your OK.</p></div>
+      </article>
+    </section>
+
+    <!-- LEG 9 · night rooftop · resolve. The CTA is an object in this place.
+         TODO(owner): the capability list is the DRAFT from BRIEF.md. Confirm
+         what v1 ships (LinkedIn scope still open) before launch. -->
+    <section class="room room--finale" aria-label="Night, the rooftop">
+      <div class="blk cast cast--finale" data-sc-copy data-at="9 0.1 end" data-ramp="0.25">
+        <button class="actor" type="button" data-who="grok" data-tag="Grok Bot" aria-label="Grok Bot"></button>
+        <button class="actor" type="button" data-who="duet-wave" data-tag="Claude Duet" aria-label="Claude Duet"></button>
+        <button class="actor" type="button" data-who="dot" data-tag="ChatGPT Dots" aria-label="ChatGPT Dots"></button>
+      </div>
+
+      <article class="blk card fin-caps" data-sc-copy data-sc-window="finale">
+        <h2 class="display display--card">Plugs into the AI you already pay for.</h2>
+        <ul class="caps">
+          <li>Reads Canvas and your syllabus. Every deadline lands on your calendar.</li>
+          <li>A 7:30 AM Daily Brief from your email and calendar.</li>
+          <li>Time-blocks your week and protects your social time.</li>
+          <li>Tracks applications. Drafts outreach, follow-ups and interview prep.</li>
+          <li>Learns how you write to teachers, recruiters and friends.</li>
+          <li>Drafts only. You hit Send.</li>
+        </ul>
+        <p class="card__foot">Works with Claude, Grok Bot or ChatGPT.</p>
+      </article>
+
+      <article class="blk card card--price fin-price" id="finale-price" data-sc-copy data-sc-window="finale" tabindex="-1" aria-label="Pricing">
+        <p class="price">$29 one-time. No subscription.</p>
+        <!-- TODO(owner): wire the checkout link (Lemon Squeezy or Gumroad). -->
+        <a class="btn btn--accent btn--lg btn--block" href="#checkout" data-checkout>Get your Second Brain</a>
+        <p class="fine fine--under" data-checkout-note>Requires a paid AI plan.</p>
+        <button class="link link--faq" type="button" data-faq>Questions? Read the FAQ</button>
+      </article>
+
+      <aside class="blk card card--note fin-note" data-sc-copy data-sc-window="finale" aria-label="A note from the founder">
+        <p class="card__label">A note from the founder</p>
+        <p class="note__todo">TODO (owner): three lines in your own words on why you built this. No quotes are written here for you.</p>
+        <p class="note__sig">TODO: your name</p>
+      </aside>
+
+      <footer class="blk foot" data-sc-copy data-sc-window="finale">
+        <p>Independent Notion template &amp; setup guide. Works with Claude, Grok Bot, and ChatGPT. Not affiliated with Anthropic, xAI, or OpenAI.</p>
+      </footer>
+    </section>
+  </div>
+
+  <div data-sc-spacer aria-hidden="true"></div>
+</main>
+
+<!-- FAQ: a slide-up drawer, not a section after the flight.
+     TODO(owner): confirm every answer against what v1 ships. -->
+<dialog class="drawer" id="faq" aria-labelledby="faq-title">
+  <div class="drawer__inner">
+    <div class="drawer__head">
+      <h2 class="drawer__title" id="faq-title">Questions</h2>
+      <button class="drawer__close" type="button" data-faq-close aria-label="Close the FAQ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <dl class="faq">
+      <div><dt>What do I actually get?</dt><dd>An independent Notion template and a setup guide that connect your AI to your school, inbox and calendar.</dd></div>
+      <div><dt>Which AI does it work with?</dt><dd>Claude, Grok Bot or ChatGPT. You need a paid plan on one of them.</dd></div>
+      <div><dt>Does it send anything on its own?</dt><dd>No. It drafts. You read it and hit Send.</dd></div>
+      <div><dt>Is it a subscription?</dt><dd>No. $29 once.</dd></div>
+      <div><dt>Will it do my homework?</dt><dd>No. It runs your life, not your homework: deadlines, calendar, internships and social time.</dd></div>
+      <div><dt>Is this made by Anthropic, xAI or OpenAI?</dt><dd>No. It is independent and not affiliated with any of them.</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<script src="scrollcraft.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
