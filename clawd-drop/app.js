@@ -460,12 +460,14 @@
       const scale = (0.72 + 0.28 * enter) * (1 - 0.22 * leave) * (1 + breath) ;
       const rot = (1 - enter) * -10 + leave * 10;
       const isCoding = k === 'coding';
+      // Official big-look is drawn larger than the other clips; scale it to match GrokIdle + Felipe in the finale
+      const clipFit = k === 'happy' ? 0.78 : 1;
       setClip(
         clawdClips[k],
         opacity,
         0,
         rise + sink + (isCoding ? hopY : hopY * 0.35),
-        scale * (1 - (isCoding ? hopSquash : 0)),
+        scale * clipFit * (1 - (isCoding ? hopSquash : 0)),
         rot
       );
     });
