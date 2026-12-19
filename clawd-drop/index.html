@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second Brain — AI that runs your life, not your homework.</title>
+  <meta name="description" content="One $29 one-time setup that turns Claude, Grok Bot, or ChatGPT into your daily student operator. Drafts only. You always hit send." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314120b'/%3E%3Crect x='7' y='10' width='18' height='12' fill='%23D77757'/%3E%3Crect x='11' y='13' width='3' height='3' fill='%23000'/%3E%3Crect x='18' y='13' width='3' height='3' fill='%23000'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-hero-state="A">
+  <!-- Fixed Top Navigation (z-40) -->
+  <header class="top-nav" id="top-nav">
+    <a href="#sec-hero" class="nav-logo wipe-item" data-wipe="logo">SECOND BRAIN</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#sec-day" class="nav-link wipe-item" data-wipe="nav">WHAT IT DOES</a>
+      <a href="#sec-notion" class="nav-link wipe-item" data-wipe="nav">NOTION OS</a>
+      <a href="#sec-finale" class="nav-link wipe-item" data-wipe="nav">AGENTS</a>
+      <a href="#checkout" class="nav-link wipe-item" data-wipe="nav" data-open-checkout>PRICING</a>
+    </nav>
+    <a href="#checkout" class="cta-pill nav-cta wipe-item" data-wipe="pill" data-open-checkout>GET IT — $29</a>
+  </header>
+
+  <!-- Pinned Middle Layer: Clawd (z-20) — sits between Back Layer (z-10) and Front Accent Layer (z-30) -->
+  <div class="clawd-pin-layer" id="clawd-pin-layer" aria-hidden="true">
+    <div class="clawd-rig" id="clawd-rig">
+      <div class="clawd-shadow" id="clawd-shadow"></div>
+      <div class="clawd-sprites" id="clawd-sprites">
+        <img class="clawd-pose is-active" data-pose="0" src="assets/clawd-waving.svg" alt="Clawd waving" />
+        <img class="clawd-pose" data-pose="1" src="assets/clawd-working.svg" alt="Clawd typing" />
+        <img class="clawd-pose" data-pose="2" src="assets/clawd-reading.svg" alt="Clawd reading" />
+        <img class="clawd-pose" data-pose="3" src="assets/clawd-cheer.svg" alt="Clawd celebrating" />
+      </div>
+      <div class="clawd-pose-tag" id="clawd-pose-tag">READY TO RUN</div>
+    </div>
+  </div>
+
+  <!-- Front Accent Layer (z-30) — solid mustard Anton headlines & CTA pills that sit IN FRONT of Clawd -->
+  <div class="front-layer" id="front-layer" aria-hidden="false">
+    <!-- Section 1 Front Accent -->
+    <div class="front-slot" data-front-sec="1">
+      <div class="front-sec1-wrap">
+        <div class="solid-headline right-align">
+          <span>RUNS</span>
+          <span>YOUR DAY</span>
+        </div>
+        <div class="front-cta-row right-align">
+          <a href="#checkout" class="cta-pill solid-cta" data-open-checkout>GET IT — $29</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3 Front Accent -->
+    <div class="front-slot" data-front-sec="3">
+      <div class="front-sec3-wrap">
+        <div class="solid-headline right-align">
+          <span>WORKS WITH</span>
+          <span>YOUR AI.</span>
+        </div>
+        <div class="front-cta-row right-align">
+          <a href="#checkout" class="cta-pill solid-cta" data-open-checkout>GET IT — $29</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 4-Section Scroll Document (Back Layer z-10) -->
+  <main class="page-track" id="page-track">
+
+    <!-- ==================== SECTION 0: HERO ==================== -->
+    <section class="sec sec-hero" id="sec-hero" data-sec="0">
+      <!-- WebGL Liquid-Wipe Hero Stage -->
+      <canvas class="hero-canvas" id="hero-canvas" aria-label="Second Brain / Autopilot hero display"></canvas>
+      <!-- Invisible click target over giant word to trigger liquid wipe -->
+      <button class="hero-word-trigger" id="hero-word-trigger" type="button" aria-label="Switch hero headline between Second Brain and Autopilot"></button>
+
+      <!-- Floating 1.5x Parallax Card #1: Canvas LMS -->
+      <article class="float-card card-canvas" data-parallax="1.5" data-sec-anchor="0" data-base-rot="-2.5">
+        <div class="fc-head">
+          <span class="fc-badge fc-canvas-badge">C</span>
+          <div class="fc-meta">
+            <span class="fc-app">CANVAS LMS</span>
+            <span class="fc-sub">Synced 7:30 AM</span>
+          </div>
+          <span class="fc-pill fc-pill-red">2 DUE</span>
+        </div>
+        <ul class="fc-list">
+          <li>
+            <span class="fc-dot dot-red"></span>
+            <span class="fc-item-title">ECON 401 Midterm</span>
+            <span class="fc-item-time">Thu 10:00</span>
+          </li>
+          <li>
+            <span class="fc-dot dot-amber"></span>
+            <span class="fc-item-title">CS 281 Project 3</span>
+            <span class="fc-item-time">Fri 11:59</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Hero Bottom-Left Copy + CTA -->
+      <div class="hero-bottom">
+        <p class="hero-copy wipe-item" data-wipe="copy">
+          AI that runs your life, not your homework. One setup that turns your AI into a real daily student operator.
+        </p>
+        <div class="hero-actions">
+          <a href="#checkout" class="cta-pill hero-cta wipe-item" data-wipe="pill" data-open-checkout>GET IT — $29</a>
+          <span class="hero-micro wipe-item" data-wipe="micro">$29 one-time. No subscription. Requires a paid AI plan.</span>
+        </div>
+      </div>
+
+      <div class="scroll-cue wipe-item" data-wipe="micro" aria-hidden="true">
+        <span>SCROLL TO DROP</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1: RUNS YOUR DAY ==================== -->
+    <section class="sec sec-day" id="sec-day" data-sec="1">
+      <div class="sec-inner">
+        <h2 class="outline-headline sec1-outline">
+          <span>CANVAS.</span>
+          <span>LINKEDIN.</span>
+          <span>SPACEX.</span>
+        </h2>
+
+        <!-- Floating 1.5x Parallax Card #2: LinkedIn Feed / Outreach -->
+        <article class="float-card card-linkedin" data-parallax="1.5" data-sec-anchor="1" data-base-rot="2.2">
+          <div class="fc-head">
+            <span class="fc-badge fc-li-badge">in</span>
+            <div class="fc-meta">
+              <span class="fc-app">LINKEDIN OUTREACH</span>
+              <span class="fc-sub">Marcus Chen · UMich '21</span>
+            </div>
+          </div>
+          <p class="fc-quote">"Hey Marcus — saw your team's flight-software note. Would love 10 min to ask about..."</p>
+          <div class="fc-foot">
+            <span class="fc-pill fc-pill-gold">Draft ready — You hit send</span>
+          </div>
+        </article>
+
+        <!-- Floating 1.5x Parallax Card #3: SpaceX Internship Job App -->
+        <article class="float-card card-spacex" data-parallax="1.5" data-sec-anchor="1" data-base-rot="-1.8">
+          <div class="fc-head">
+            <span class="fc-badge fc-spx-badge">X</span>
+            <div class="fc-meta">
+              <span class="fc-app">SPACEX CAREERS</span>
+              <span class="fc-sub">Software Eng Intern · Summer</span>
+            </div>
+            <span class="fc-pill fc-pill-green">94% FIT</span>
+          </div>
+          <div class="fc-tags">
+            <span>Tailored resume</span>
+            <span>Cover draft</span>
+          </div>
+        </article>
+
+        <!-- Floating 1.5x Parallax Card #4: Scout Web Search -->
+        <article class="float-card card-scout" data-parallax="1.5" data-sec-anchor="1" data-base-rot="1.6">
+          <div class="fc-head">
+            <span class="fc-badge fc-scout-badge">S</span>
+            <div class="fc-meta">
+              <span class="fc-app">SCOUT · DAILY AI RADAR</span>
+              <span class="fc-sub">Top AI threads &amp; papers today</span>
+            </div>
+          </div>
+          <div class="fc-search-bar">
+            <span class="fc-search-icon">&#8981;</span>
+            <span>agent workflows · student founders · 3 hits</span>
+          </div>
+        </article>
+
+        <p class="body-copy sec1-copy">
+          Pulls deadlines, preps alum outreach, tailors internship apps, and scouts the web every morning. Writes every draft. You always hit send.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: NOTION SECOND BRAIN OS ==================== -->
+    <section class="sec sec-notion" id="sec-notion" data-sec="2">
+      <div class="sec-inner">
+        <div class="sec2-left">
+          <h2 class="outline-headline sec2-outline">
+            <span>ONE BRAIN.</span>
+            <span>ZERO</span>
+            <span>CHAOS.</span>
+          </h2>
+          <p class="body-copy sec2-copy">
+            Everything lands in one clean Notion workspace — your 7:30 AM daily brief, prioritized tasks, finals battle plan, and color-coded calendar blocks.
+          </p>
+        </div>
+
+        <!-- Big Rounded Notion Second Brain OS Dashboard Card -->
+        <div class="notion-card" aria-label="Notion Second Brain OS Dashboard">
+          <div class="nc-topbar">
+            <div class="nc-dots"><span></span><span></span><span></span></div>
+            <span class="nc-crumb">Second Brain OS / Daily Brief</span>
+            <span class="nc-status">● Synced 7:30 AM</span>
+          </div>
+          <div class="nc-body">
+            <aside class="nc-sidebar">
+              <div class="nc-ws">Second Brain OS</div>
+              <div class="nc-nav-item is-active">☀ Daily Brief</div>
+              <div class="nc-nav-item">✓ Tasks <span class="nc-count">3</span></div>
+              <div class="nc-nav-item">⚡ Finals Battle Plan</div>
+              <div class="nc-nav-item">📅 Calendar System</div>
+              <div class="nc-nav-item">✉ Drafts Queue</div>
+            </aside>
+            <div class="nc-main">
+              <div class="nc-brief-head">
+                <div>
+                  <div class="nc-kicker">GOOD MORNING · 7:30 AM BRIEF</div>
+                  <div class="nc-title">3 priorities. Zero surprises.</div>
+                </div>
+                <span class="nc-pill">Drafts Only</span>
+              </div>
+
+              <div class="nc-grid">
+                <div class="nc-panel">
+                  <div class="nc-panel-label">TODAY'S TOP TASKS</div>
+                  <div class="nc-task">
+                    <span class="nc-check"></span>
+                    <span>ECON 401 problem set</span>
+                    <em class="nc-tag tag-acad">Academics</em>
+                  </div>
+                  <div class="nc-task">
+                    <span class="nc-check"></span>
+                    <span>Review SpaceX cover draft</span>
+                    <em class="nc-tag tag-net">Draft ready</em>
+                  </div>
+                  <div class="nc-task">
+                    <span class="nc-check"></span>
+                    <span>Send Prof. Miller reply</span>
+                    <em class="nc-tag tag-net">You hit send</em>
+                  </div>
+                </div>
+
+                <div class="nc-panel">
+                  <div class="nc-panel-label">TODAY'S BLOCKS</div>
+                  <div class="nc-cal cal-basil">
+                    <strong>6:00 AM</strong>
+                    <span>🚣 Crew Practice</span>
+                  </div>
+                  <div class="nc-cal cal-grape">
+                    <strong>1:30 PM</strong>
+                    <span>🧠 Deep Work · CS 281</span>
+                  </div>
+                  <div class="nc-cal cal-banana">
+                    <strong>7:00 PM</strong>
+                    <span>🍜 Dinner w/ friends</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: FINALE — WORKS WITH YOUR AI ==================== -->
+    <section class="sec sec-finale" id="sec-finale" data-sec="3">
+      <div class="sec-inner sec3-inner">
+        <h2 class="outline-headline sec3-outline">
+          <span>PLUGS</span>
+          <span>INTO</span>
+          <span>YOUR AI.</span>
+        </h2>
+
+        <!-- 3-Agent Landing Stage: GrokIdle (left) + Clawd Landing Slot (center) + ChatGPT Dot Felipe (right) -->
+        <div class="agent-stage" id="agent-stage">
+          <div class="agent-col">
+            <div class="agent-box agent-grok" id="grok-box" aria-label="Grok Bot">
+              <div class="agent-ground-shadow"></div>
+              <div class="grok-mark" id="grok-mark"></div>
+            </div>
+            <span class="agent-label">GROK BOT</span>
+          </div>
+
+          <div class="agent-col">
+            <div class="agent-box agent-clawd-slot" id="clawd-landing-slot" aria-label="Claude / Clawd"></div>
+            <span class="agent-label is-gold">CLAUDE</span>
+          </div>
+
+          <div class="agent-col">
+            <div class="agent-box agent-felipe" id="felipe-box" aria-label="ChatGPT">
+              <div class="agent-ground-shadow"></div>
+              <img class="felipe-img" src="assets/felipe-front.png" alt="ChatGPT Dot Felipe" />
+            </div>
+            <span class="agent-label">CHATGPT</span>
+          </div>
+        </div>
+
+        <!-- 3 Feature Blurbs -->
+        <div class="finale-blurbs">
+          <div class="blurb">
+            <h3>ONE-TIME SETUP</h3>
+            <p>$29 one-time. No subscription. Requires a paid AI plan.</p>
+          </div>
+          <div class="blurb">
+            <h3>DRAFTS ONLY</h3>
+            <p>Writes every draft. You always hit send.</p>
+          </div>
+          <div class="blurb">
+            <h3>YOUR LIFE, NOT HW</h3>
+            <p>AI that runs your life, not your homework.</p>
+          </div>
+        </div>
+
+        <!-- Independent Footer Bar -->
+        <footer class="site-footer">
+          <span>Built by Jeffrey Solomon, UMich Sophomore</span>
+          <span class="footer-sep">·</span>
+          <span>Independent product — not affiliated with Anthropic, xAI, or OpenAI.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal #checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="modal-close" id="checkout-close" type="button" aria-label="Close checkout">&times;</button>
+      <div class="modal-kicker">STUDENT AI SECOND BRAIN</div>
+      <h2 class="modal-title" id="checkout-title">$29 ONE-TIME. NO SUBSCRIPTION.</h2>
+      <p class="modal-copy">
+        Includes the Notion Second Brain OS template, operating manual, Canvas + Calendar + Outreach prompt workflows, and 15-minute setup guide for Claude, Grok Bot, or ChatGPT.
+      </p>
+      <ul class="modal-list">
+        <li>AI that runs your life, not your homework.</li>
+        <li>Writes every draft. You always hit send.</li>
+        <li>Requires a paid AI plan (Claude, Grok Bot, or ChatGPT).</li>
+      </ul>
+      <div class="modal-actions">
+        <a href="#checkout" class="cta-pill solid-cta modal-buy" id="checkout-confirm">CHECKOUT — $29</a>
+        <span class="modal-note">Checkout link plugs in here before launch.</span>
+      </div>
+      <div class="modal-foot">Independent product — not affiliated with Anthropic, xAI, or OpenAI.</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
