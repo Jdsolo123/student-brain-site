@@ -1,9 +1,2 @@
 node_modules/
-# screenshot passes (regenerate with shoot.mjs)
-scrollcraft/builds/*/lab/shots/
-scrollcraft/builds/*/lab/mobile/
-scrollcraft/builds/*/lab/reduced/
-scrollcraft/builds/*/lab/*.log
-# placeholder clips: rebuild with assets/placeholder/make.sh (posters stay in git)
-scrollcraft/builds/*/assets/placeholder/*.mp4
 .env
